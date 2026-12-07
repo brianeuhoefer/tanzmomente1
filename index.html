@@ -194,6 +194,30 @@
       background: rgba(250, 246, 240, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    header.fade-out {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header,
+      .brand-logo {
+        transition: opacity 0.3s ease;
+      }
+
+      header.fade-out {
+        transform: none;
+      }
+
+      header.fade-out .brand-logo {
+        transform: none;
+      }
     }
 
     .nav-wrap {
@@ -221,6 +245,14 @@
       padding: 2px;
       border: 1px solid var(--border);
       flex-shrink: 0;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    header.fade-out .brand-logo {
+      opacity: 0;
+      transform: scale(0.92);
     }
 
     .brand-text strong {
@@ -1174,7 +1206,7 @@
   </style>
 </head>
 <body>
-  <header>
+  <header id="siteHeader">
     <div class="container nav-wrap">
       <a href="#top" class="brand" aria-label="TanzMomente e.V. Startseite">
         <img src="logo.jpeg" alt="TanzMomente e.V. Logo" class="brand-logo" />
@@ -1752,6 +1784,7 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    const siteHeader = document.getElementById("siteHeader");
     const burgerBtn = document.getElementById("burgerBtn");
     const navMenu = document.getElementById("navMenu");
 
@@ -1777,20 +1810,37 @@
       burgerBtn.setAttribute("aria-label", "Menü öffnen");
     }
 
+    function updateHeaderFade() {
+      const menuIsOpen = navMenu.classList.contains("open");
+      if (window.scrollY > 48 && !menuIsOpen) {
+        siteHeader.classList.add("fade-out");
+      } else {
+        siteHeader.classList.remove("fade-out");
+      }
+    }
+
+    window.addEventListener("scroll", updateHeaderFade, { passive: true });
+    updateHeaderFade();
+
     burgerBtn.addEventListener("click", () => {
       const isOpen = navMenu.classList.toggle("open");
       burgerBtn.setAttribute("aria-expanded", String(isOpen));
       burgerBtn.innerHTML = isOpen ? closeIconSvg : burgerIconSvg;
       burgerBtn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+      updateHeaderFade();
     });
 
     navMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMobileMenu);
+      link.addEventListener("click", () => {
+        closeMobileMenu();
+        updateHeaderFade();
+      });
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && navMenu.classList.contains("open")) {
         closeMobileMenu();
+        updateHeaderFade();
       }
     });
 
