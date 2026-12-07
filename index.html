@@ -17,7 +17,7 @@
   />
   <style>
     :root {
-      /* Farbpalette: Warmes Papier, Waldgrün und Terrakotta */
+      /* Farbpalette: Warmes Papier (#faf6f0 / #f2ebe1), Waldgrün (#275347) und Terrakotta (#c96a4b) */
       --bg: #faf6f0;
       --bg-alt: #f2ebe1;
       --surface: #ffffff;
@@ -84,42 +84,6 @@
     .container {
       width: min(var(--container), calc(100% - 2.5rem));
       margin-inline: auto;
-    }
-
-    /* Kleine Vorschau-Leiste zum Prüfen von Medien-Fallbacks */
-    .preview-bar {
-      background: #1b3c33;
-      color: #f4f7f5;
-      font-size: 0.8rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .preview-bar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.5rem 0;
-    }
-
-    .preview-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background var(--transition);
-    }
-
-    .preview-chip:hover {
-      background: rgba(201, 106, 75, 0.85);
     }
 
     .eyebrow {
@@ -227,7 +191,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 246, 240, 0.92);
+      background: rgba(250, 246, 240, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -237,30 +201,26 @@
       align-items: center;
       justify-content: space-between;
       min-height: 76px;
-      gap: 1.5rem;
+      gap: 1.25rem;
+      position: relative;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      min-width: 0;
     }
 
-    .brand-logo-wrap {
-      width: 48px;
-      height: 48px;
+    .brand-logo {
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
-      overflow: hidden;
+      object-fit: cover;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       background: var(--primary-soft);
       flex-shrink: 0;
-    }
-
-    .brand-logo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .brand-text strong {
@@ -269,22 +229,36 @@
       font-size: 1.35rem;
       font-weight: 700;
       line-height: 1.05;
+      white-space: nowrap;
     }
 
     .brand-text span {
+      display: block;
       font-size: 0.78rem;
       color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
     }
 
     nav ul {
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 1.45rem;
+      gap: 1.5rem;
       margin: 0;
       padding: 0;
       font-size: 0.94rem;
       font-weight: 500;
+    }
+
+    nav a {
+      white-space: nowrap;
     }
 
     nav a:hover {
@@ -294,22 +268,32 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
+      flex-shrink: 0;
     }
 
     .burger {
       display: none;
-      background: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--surface);
+      color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.5rem 0.7rem;
-      font-size: 1.2rem;
+      border-radius: 12px;
+      font-size: 1.25rem;
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-cta {
+      display: none;
     }
 
     /* Hero */
     .hero {
-      padding: clamp(3rem, 6vw, 5.2rem) 0 clamp(2.8rem, 5.5vw, 4.8rem);
+      padding: clamp(3rem, 6.5vw, 5.5rem) 0 clamp(2.8rem, 5.5vw, 4.5rem);
       position: relative;
       overflow: hidden;
     }
@@ -402,7 +386,6 @@
       background: #121815;
       border: 1px solid rgba(255, 255, 255, 0.16);
       margin-bottom: 1.1rem;
-      position: relative;
     }
 
     .video-frame video {
@@ -410,12 +393,6 @@
       max-height: 270px;
       object-fit: cover;
       display: block;
-    }
-
-    .video-fallback-note {
-      margin-top: 0.5rem;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.78);
     }
 
     .quote-card blockquote {
@@ -502,22 +479,26 @@
       font-size: 0.96rem;
     }
 
-    .media-card {
+    .photo-card {
       padding: 0;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--primary-soft);
     }
 
-    .media-card img {
+    .photo-card img {
       width: 100%;
-      height: 230px;
+      height: 250px;
       object-fit: cover;
       object-position: center 20%;
     }
 
-    .media-card .card-content {
-      padding: 1.35rem 1.5rem 1.5rem;
+    .photo-name {
+      padding: 0.95rem 1.25rem;
+      background: var(--surface);
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     /* Filterable Offers */
@@ -558,57 +539,12 @@
       margin-bottom: 0.8rem;
     }
 
-    /* Board & Governance */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-
     .info-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1.75rem;
       box-shadow: var(--shadow-sm);
-    }
-
-    .info-box + .info-box {
-      margin-top: 1.25rem;
-    }
-
-    .board-list {
-      list-style: none;
-      margin: 1rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .board-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .board-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .board-item strong {
-      font-size: 1rem;
-    }
-
-    .board-item span {
-      font-size: 0.88rem;
-      color: var(--primary);
-      font-weight: 600;
-      text-align: right;
     }
 
     .checklist {
@@ -846,74 +782,100 @@
       transform: translateY(0);
     }
 
-    /* Responsive */
-    @media (max-width: 920px) {
+    /* Responsive & Mobile Navigation (< 980px) */
+    @media (max-width: 980px) {
+      .container {
+        width: min(var(--container), calc(100% - 1.5rem));
+      }
+
       .hero-grid,
       .cards-3,
-      .split-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      nav ul {
+      .nav-actions {
         display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: var(--bg);
-        flex-direction: column;
-        padding: 1.25rem;
-        border-bottom: 1px solid var(--border);
-        gap: 1rem;
-      }
-
-      nav ul.open {
-        display: flex;
       }
 
       .burger {
         display: inline-flex;
       }
 
-      .nav-actions .btn-secondary {
+      nav ul {
         display: none;
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        background: var(--surface);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        gap: 0.25rem;
+        z-index: 49;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      nav ul li a {
+        display: flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0.4rem 0.6rem;
+        border-radius: var(--radius-sm);
+        font-size: 1rem;
+      }
+
+      nav ul li a:hover {
+        background: var(--bg-alt);
+      }
+
+      .mobile-cta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin-top: 0.75rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-cta .btn {
+        width: 100%;
       }
     }
 
     @media (max-width: 600px) {
+      .brand-text strong {
+        font-size: 1.2rem;
+      }
+
+      .brand-text span {
+        font-size: 0.72rem;
+      }
+
       .hero-highlights,
       .form-grid {
         grid-template-columns: 1fr;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Vorschau-Steuerung für lokale Repo-Dateien vs. Sandbox-Platzhalter -->
-  <div class="preview-bar" role="region" aria-label="Vorschau-Hinweis">
-    <div class="container preview-bar-inner">
-      <span>
-        Vorschau für <strong>tanzmomente-ev.de</strong> · E-Mail: <strong>info@tanzmomente-ev.de</strong>
-      </span>
-      <button type="button" class="preview-chip" id="togglePlaceholdersBtn" aria-pressed="false">
-        Platzhalter-Modus testen
-      </button>
-    </div>
-  </div>
-
   <header>
     <div class="container nav-wrap">
       <a href="#top" class="brand" aria-label="TanzMomente e.V. Startseite">
-        <div class="brand-logo-wrap">
-          <img
-            src="logo.jpeg"
-            alt="TanzMomente e.V. Logo"
-            class="brand-logo"
-            data-asset="logo.jpeg"
-            data-label="Logo"
-          />
-        </div>
+        <img src="logo.jpeg" alt="TanzMomente e.V. Logo" class="brand-logo" data-silent-asset="logo.jpeg" data-initials="TM" />
         <div class="brand-text">
           <strong>TanzMomente e.V.</strong>
           <span>Flensburg · Kunst, Kultur &amp; Altenhilfe</span>
@@ -921,16 +883,27 @@
       </a>
 
       <nav aria-label="Hauptnavigation">
-        <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="navMenu" aria-label="Menü öffnen">
+        <button
+          type="button"
+          class="burger"
+          id="burgerBtn"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="Menü öffnen"
+        >
           ☰
         </button>
         <ul id="navMenu">
           <li><a href="#mission">Mission</a></li>
           <li><a href="#angebote">Angebote</a></li>
           <li><a href="#einblicke">Einblicke</a></li>
-          <li><a href="#verein">Verein &amp; Vorstand</a></li>
+          <li><a href="#mitmachen">Mitmachen</a></li>
           <li><a href="#faq">Fragen</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
+          <li class="mobile-cta">
+            <a href="#mitmachen" class="btn btn-secondary">Mitmachen</a>
+            <a href="#kontakt" class="btn btn-primary">Anfrage senden</a>
+          </li>
         </ul>
       </nav>
 
@@ -973,18 +946,15 @@
           </div>
         </div>
 
-        <aside class="hero-visual reveal" aria-label="Videoeinblick und Leitgedanke von TanzMomente e.V.">
+        <aside class="hero-visual reveal" aria-label="Leitgedanke von TanzMomente e.V.">
           <div class="quote-card">
-            <span class="quote-badge">Videoeinblick &amp; Leitgedanke</span>
-            <div class="video-frame" id="heroVideoFrame">
+            <span class="quote-badge">Leitgedanke</span>
+            <div class="video-frame">
               <video id="heroVideo" controls playsinline preload="metadata" poster="gruppe1.jpeg">
                 <source src="video.mp4" type="video/mp4" />
                 Dein Browser unterstützt das Video-Format nicht.
               </video>
             </div>
-            <p class="video-fallback-note" id="videoStatusNote">
-              Video-Pfad: <code>video.mp4</code> · Poster: <code>gruppe1.jpeg</code>
-            </p>
             <blockquote>
               „Wenn Musik und Bewegung Raum öffnen, entsteht Begegnung — jenseits von Alter, Einschränkungen oder Vorkenntnissen.“
             </blockquote>
@@ -1095,176 +1065,96 @@
       </div>
     </section>
 
-    <!-- EINBLICKE & TEAM -->
+    <!-- EINBLICKE -->
     <section id="einblicke">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Impressionen &amp; Team</span>
-          <h2>Momente aus Gruppen, Begegnungen &amp; Begleitung</h2>
+          <span class="eyebrow">Impressionen</span>
+          <h2>Momente aus Gruppen &amp; Begegnungen</h2>
           <p class="lead">
-            Eindrücke aus gemeinsamen Bewegungsrunden und den Menschen, die TanzMomente e.V. in Flensburg gestalten.
+            Eindrücke aus gemeinsamen Bewegungsrunden und aus TanzMomente e.V. in Flensburg.
           </p>
         </div>
 
         <div class="cards-3" style="margin-bottom: 2.5rem;">
-          <article class="card media-card reveal">
-            <img src="gruppe1.jpeg" alt="Gemeinsame Bewegung in der Tanzgruppe" data-asset="gruppe1.jpeg" data-label="Gruppe 1" />
-            <div class="card-content">
-              <span class="tag">Gruppenmoment 1</span>
-              <h3>Offener Raum für Bewegung</h3>
-              <p>Gemeinsame Impulse, die ankommen und den Alltag auflockern.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="gruppe1.jpeg" alt="Tanzgruppe 1" data-silent-asset="gruppe1.jpeg" data-initials="01" />
           </article>
 
-          <article class="card media-card reveal">
-            <img src="gruppe2.jpeg" alt="Tanz und Austausch in der Gruppe" data-asset="gruppe2.jpeg" data-label="Gruppe 2" />
-            <div class="card-content">
-              <span class="tag">Gruppenmoment 2</span>
-              <h3>Rhythmus &amp; Miteinander</h3>
-              <p>Nahbare Begegnungen über Musik, Geste und gemeinsame Bilder.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="gruppe2.jpeg" alt="Tanzgruppe 2" data-silent-asset="gruppe2.jpeg" data-initials="02" />
           </article>
 
-          <article class="card media-card reveal">
-            <img src="gruppe3.jpeg" alt="Kulturelle Begegnung durch Tanz" data-asset="gruppe3.jpeg" data-label="Gruppe 3" />
-            <div class="card-content">
-              <span class="tag">Gruppenmoment 3</span>
-              <h3>Kulturelle Teilhabe</h3>
-              <p>Lebendige Szenen, die Verbindung zwischen Menschen schaffen.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="gruppe3.jpeg" alt="Tanzgruppe 3" data-silent-asset="gruppe3.jpeg" data-initials="03" />
           </article>
 
-          <article class="card media-card reveal">
-            <img src="gruppe4.jpeg" alt="Gemeinsame Tanzrunde in Flensburg" data-asset="gruppe4.jpeg" data-label="Gruppe 4" />
-            <div class="card-content">
-              <span class="tag">Gruppenmoment 4</span>
-              <h3>Gemeinschaft vor Ort</h3>
-              <p>Wertschätzende Atmosphäre mit viel Raum für eigene Ideen.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="gruppe4.jpeg" alt="Tanzgruppe 4" data-silent-asset="gruppe4.jpeg" data-initials="04" />
           </article>
 
-          <article class="card media-card reveal">
-            <img src="gruppe5.jpeg" alt="Bewegungsimpulse im Alltag" data-asset="gruppe5.jpeg" data-label="Gruppe 5" />
-            <div class="card-content">
-              <span class="tag">Gruppenmoment 5</span>
-              <h3>Wärme &amp; Lebendigkeit</h3>
-              <p>Sanfte Übergänge zwischen Ruhe, Musik und aktiver Bewegung.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="gruppe5.jpeg" alt="Tanzgruppe 5" data-silent-asset="gruppe5.jpeg" data-initials="05" />
           </article>
 
-          <article class="card media-card reveal">
-            <img src="gruppe6.jpeg" alt="Gemeinsamer Tanzmoment" data-asset="gruppe6.jpeg" data-label="Gruppe 6" />
-            <div class="card-content">
-              <span class="tag">Gruppenmoment 6</span>
-              <h3>Nähe &amp; Ausdruck</h3>
-              <p>Bewegung als Sprache, die ohne Vorkenntnisse verständlich ist.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="gruppe6.jpeg" alt="Tanzgruppe 6" data-silent-asset="gruppe6.jpeg" data-initials="06" />
           </article>
 
-          <article class="card media-card reveal">
-            <img src="gruppe7.jpeg" alt="Austausch und Bewegung in der Gruppe" data-asset="gruppe7.jpeg" data-label="Gruppe 7" />
-            <div class="card-content">
-              <span class="tag">Gruppenmoment 7</span>
-              <h3>Gemeinsame Erinnerungen</h3>
-              <p>Klangvolle Momente, die lange nachklingen.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="gruppe7.jpeg" alt="Tanzgruppe 7" data-silent-asset="gruppe7.jpeg" data-initials="07" />
           </article>
-        </div>
-
-        <div class="section-head reveal" style="margin-bottom: 1.5rem;">
-          <h3>Menschen &amp; Begleitung</h3>
         </div>
 
         <div class="cards-3">
-          <article class="card media-card reveal">
-            <img src="perla1.jpeg" alt="Perla Gallo — Tanzleitung und 1. Vorsitzende" data-asset="perla1.jpeg" data-label="Perla 1" />
-            <div class="card-content">
-              <span class="tag">Tanzleitung</span>
-              <h3>Perla Gallo</h3>
-              <p>Künstlerische Gestaltung, improvisierter Tanz und Vereinsaufbau in Flensburg.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="perla1.jpeg" alt="Perla" data-silent-asset="perla1.jpeg" data-initials="P" />
+            <div class="photo-name">Perla</div>
           </article>
 
-          <article class="card media-card reveal">
-            <img src="perla2.jpeg" alt="Perla Gallo — Bewegungsimpulse und Austausch" data-asset="perla2.jpeg" data-label="Perla 2" />
-            <div class="card-content">
-              <span class="tag">Bewegungsimpulse</span>
-              <h3>Tanztheater &amp; Begegnung</h3>
-              <p>Einfühlsame Leitung von Formaten für Einrichtungen und Gruppen.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="perla2.jpeg" alt="Perla" data-silent-asset="perla2.jpeg" data-initials="P" />
+            <div class="photo-name">Perla</div>
           </article>
 
-          <article class="card media-card reveal">
-            <img src="alice1.jpeg" alt="Alice — Begleitung und Gemeinschaft" data-asset="alice1.jpeg" data-label="Alice" />
-            <div class="card-content">
-              <span class="tag">Begleitung</span>
-              <h3>Alice</h3>
-              <p>Unterstützung in der Gruppenarbeit und im gemeinsamen Miteinander.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="alice1.jpeg" alt="Alice" data-silent-asset="alice1.jpeg" data-initials="A" />
+            <div class="photo-name">Alice</div>
           </article>
 
-          <article class="card media-card reveal">
-            <img src="kollegin1.jpeg" alt="Team-Begleitung vor Ort" data-asset="kollegin1.jpeg" data-label="Team" />
-            <div class="card-content">
-              <span class="tag">Team</span>
-              <h3>Begleitung vor Ort</h3>
-              <p>Aufmerksame Unterstützung bei Veranstaltungen und Einheiten.</p>
-            </div>
+          <article class="card photo-card reveal">
+            <img src="kollegin1.jpeg" alt="TanzMomente e.V." data-silent-asset="kollegin1.jpeg" data-initials="TM" />
           </article>
         </div>
       </div>
     </section>
 
-    <!-- VEREIN & VORSTAND -->
-    <section id="verein">
+    <!-- MITMACHEN -->
+    <section id="mitmachen">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Struktur &amp; Transparenz</span>
-          <h2>Verantwortungsvoll geführt in Flensburg</h2>
+          <span class="eyebrow">Gemeinsam gestalten</span>
+          <h2>Mitmachen, Kooperieren &amp; Fördern</h2>
           <p class="lead">
             TanzMomente e.V. verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne der
             Abgabenordnung (Kunst und Kultur sowie Altenhilfe).
           </p>
         </div>
 
-        <div class="split-grid">
-          <div class="info-box reveal">
-            <h3>Vorstand (§ 26 BGB)</h3>
-            <p style="color: var(--ink-muted); font-size: 0.94rem;">
-              Der Vorstand leitet die Vereinsarbeit ehrenamtlich und satzungsgemäß. Vertretungsberechtigt sind stets
-              zwei Vorstandsmitglieder gemeinsam.
-            </p>
-            <ul class="board-list">
-              <li class="board-item">
-                <strong>Perla Gallo</strong>
-                <span>1. Vorsitzende</span>
-              </li>
-              <li class="board-item">
-                <strong>Brian Neuhöfer</strong>
-                <span>2. Vorsitzender</span>
-              </li>
-              <li class="board-item">
-                <strong>Marc Rohde</strong>
-                <span>Schatzmeister</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="info-box reveal" id="mitmachen">
-            <h3>Mitmachen, Kooperieren &amp; Fördern</h3>
-            <p style="color: var(--ink-muted); font-size: 0.94rem;">
-              Ob Einrichtung in Flensburg, tanzende oder künstlerisch tätige Person, Fördermitglied oder
-              Kooperationspartner — wir freuen uns über den Austausch.
-            </p>
-            <ul class="checklist">
-              <li><strong>Einrichtungen:</strong> Individuelle Termine oder regelmäßige Reihen anfragen</li>
-              <li><strong>Kulturschaffende:</strong> Mitwirkung an Performances und inklusiven Formaten</li>
-              <li><strong>Fördermitgliedschaft:</strong> Die Vereinsarbeit dauerhaft ideell oder finanziell unterstützen</li>
-              <li><strong>Selbstlosigkeit:</strong> Vereinsmittel fließen ausschließlich in satzungsgemäße Zwecke</li>
-            </ul>
-            <div style="margin-top: 1.4rem;">
-              <a href="#kontakt" class="btn btn-accent">Kontakt aufnehmen</a>
-            </div>
+        <div class="info-box reveal" style="max-width: 820px;">
+          <h3>So kannst du dich einbringen</h3>
+          <p style="color: var(--ink-muted); font-size: 0.94rem;">
+            Ob Einrichtung in Flensburg, tanzende oder künstlerisch tätige Person, Fördermitglied oder
+            Kooperationspartner — wir freuen uns über den Austausch.
+          </p>
+          <ul class="checklist">
+            <li><strong>Einrichtungen:</strong> Individuelle Termine oder regelmäßige Reihen anfragen</li>
+            <li><strong>Kulturschaffende:</strong> Mitwirkung an Performances und inklusiven Formaten</li>
+            <li><strong>Fördermitgliedschaft:</strong> Die Vereinsarbeit dauerhaft ideell oder finanziell unterstützen</li>
+            <li><strong>Selbstlosigkeit:</strong> Vereinsmittel fließen ausschließlich in satzungsgemäße Zwecke</li>
+          </ul>
+          <div style="margin-top: 1.4rem;">
+            <a href="#kontakt" class="btn btn-accent">Kontakt aufnehmen</a>
           </div>
         </div>
       </div>
@@ -1390,7 +1280,7 @@
           <div><a href="#mission">Mission</a></div>
           <div><a href="#angebote">Angebote</a></div>
           <div><a href="#einblicke">Einblicke</a></div>
-          <div><a href="#verein">Verein &amp; Vorstand</a></div>
+          <div><a href="#mitmachen">Mitmachen</a></div>
           <div><a href="#kontakt">Kontakt</a></div>
         </div>
 
@@ -1403,7 +1293,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="year"></span> TanzMomente e.V. · Flensburg</span>
-        <span>Gebaut für GitHub Pages</span>
+        <span><a href="mailto:info@tanzmomente-ev.de">info@tanzmomente-ev.de</a></span>
       </div>
     </div>
   </footer>
@@ -1419,96 +1309,78 @@
 
   <script>
     try {
-      // Aktuelles Jahr im Footer
+      // Aktuelles Jahr im Footer setzen
       const yearEl = document.getElementById("year");
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
 
-      // SVG-Platzhalter für lokale Bilddateien erzeugen, falls sie im Vorschau-Iframe fehlen
-      function buildPlaceholderSvg(filename, label, isSquare) {
-        const w = isSquare ? 240 : 640;
-        const h = isSquare ? 240 : 420;
+      // Stille visuelle SVG-Fallbacks im Hintergrund, falls eine Bilddatei im Iframe nicht geladen werden kann
+      function createSilentFallbackSvg(initials, isLogo) {
+        const w = isLogo ? 120 : 640;
+        const h = isLogo ? 120 : 420;
         const svg = `
           <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
             <rect width="100%" height="100%" fill="#e4efe9"/>
-            <circle cx="${w * 0.82}" cy="${h * 0.2}" r="${Math.min(w, h) * 0.22}" fill="#c96a4b" fill-opacity="0.22"/>
-            <g fill="none" stroke="#275347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(${w * 0.5}, ${h * 0.42})">
-              <path d="M0 -34 C-14 -16, -12 4, 0 22"/>
-              <path d="M-26 -14 C-10 -22, 10 -22, 26 -14"/>
-              <path d="M-18 38 L0 20 L18 38"/>
-            </g>
-            <text x="50%" y="${h * 0.72}" text-anchor="middle" fill="#1b3c33" font-family="Georgia, serif" font-size="${isSquare ? 20 : 28}" font-weight="700">${label}</text>
-            <text x="50%" y="${h * 0.83}" text-anchor="middle" fill="#55605a" font-family="sans-serif" font-size="${isSquare ? 13 : 17}">${filename}</text>
+            <circle cx="${w * 0.82}" cy="${h * 0.22}" r="${Math.min(w, h) * 0.24}" fill="#c96a4b" fill-opacity="0.22"/>
+            <circle cx="${w * 0.22}" cy="${h * 0.78}" r="${Math.min(w, h) * 0.18}" fill="#275347" fill-opacity="0.12"/>
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#275347" font-family="Georgia, serif" font-size="${isLogo ? 40 : 68}" font-weight="600">${initials}</text>
           </svg>
         `.trim();
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
-      const imgs = Array.from(document.querySelectorAll("img[data-asset]"));
-      let forcePlaceholders = false;
-
-      function applyImgFallback(img, force) {
-        const asset = img.getAttribute("data-asset");
-        const label = img.getAttribute("data-label") || asset;
-        const isSquare = img.classList.contains("brand-logo");
-        if (force) {
-          img.src = buildPlaceholderSvg(asset, label, isSquare);
-        } else {
-          img.src = asset;
-        }
-      }
-
-      imgs.forEach((img) => {
+      document.querySelectorAll("img[data-silent-asset]").forEach((img) => {
         img.addEventListener("error", () => {
-          const asset = img.getAttribute("data-asset");
-          const label = img.getAttribute("data-label") || asset;
-          const isSquare = img.classList.contains("brand-logo");
-          const fallbackUrl = buildPlaceholderSvg(asset, label, isSquare);
-          if (img.src !== fallbackUrl) {
-            img.src = fallbackUrl;
+          const initials = img.getAttribute("data-initials") || "TM";
+          const isLogo = img.classList.contains("brand-logo");
+          const fallbackSrc = createSilentFallbackSvg(initials, isLogo);
+          if (img.src !== fallbackSrc) {
+            img.src = fallbackSrc;
           }
         });
       });
 
-      // Video-Status in der Vorschau prüfen
+      // Stiller Poster-Fallback für das Video im Vorschau-Iframe, falls gruppe1.jpeg oder video.mp4 nicht vorliegen
       const heroVideo = document.getElementById("heroVideo");
-      const videoStatusNote = document.getElementById("videoStatusNote");
-      if (heroVideo && videoStatusNote) {
-        heroVideo.addEventListener("error", () => {
-          videoStatusNote.innerHTML =
-            "Vorschau-Hinweis: <code>video.mp4</code> ist lokal im Repository abgelegt (in der Sandbox wird das Posterbild <code>gruppe1.jpeg</code> gezeigt).";
-        });
+      if (heroVideo) {
+        const silentPoster = createSilentFallbackSvg("TM", false);
+        const testPosterImg = new Image();
+        testPosterImg.onerror = () => {
+          heroVideo.poster = silentPoster;
+        };
+        testPosterImg.src = "gruppe1.jpeg";
       }
 
-      // Umschalter zum Testen der Platzhalter-Ansicht
-      const togglePlaceholdersBtn = document.getElementById("togglePlaceholdersBtn");
-      if (togglePlaceholdersBtn) {
-        togglePlaceholdersBtn.addEventListener("click", () => {
-          forcePlaceholders = !forcePlaceholders;
-          togglePlaceholdersBtn.setAttribute("aria-pressed", String(forcePlaceholders));
-          togglePlaceholdersBtn.textContent = forcePlaceholders
-            ? "Originale Dateipfade zeigen"
-            : "Platzhalter-Modus testen";
-          imgs.forEach((img) => applyImgFallback(img, forcePlaceholders));
-        });
-      }
-
-      // Mobile Navigation
+      // Mobile Navigation inkl. Escape-Unterstützung
       const burgerBtn = document.getElementById("burgerBtn");
       const navMenu = document.getElementById("navMenu");
-      if (burgerBtn && navMenu) {
-        burgerBtn.addEventListener("click", () => {
-          const isOpen = navMenu.classList.toggle("open");
-          burgerBtn.setAttribute("aria-expanded", String(isOpen));
-        });
-        navMenu.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            navMenu.classList.remove("open");
-            burgerBtn.setAttribute("aria-expanded", "false");
-          });
-        });
+
+      function closeMobileMenu() {
+        if (!burgerBtn || !navMenu) return;
+        navMenu.classList.remove("open");
+        burgerBtn.setAttribute("aria-expanded", "false");
+        burgerBtn.textContent = "☰";
+        burgerBtn.setAttribute("aria-label", "Menü öffnen");
       }
+
+      burgerBtn?.addEventListener("click", () => {
+        if (!navMenu) return;
+        const isOpen = navMenu.classList.toggle("open");
+        burgerBtn.setAttribute("aria-expanded", String(isOpen));
+        burgerBtn.textContent = isOpen ? "✕" : "☰";
+        burgerBtn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+      });
+
+      navMenu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navMenu?.classList.contains("open")) {
+          closeMobileMenu();
+        }
+      });
 
       // Angebotsfilter
       const filterButtons = document.querySelectorAll(".filter-btn");
@@ -1548,45 +1420,44 @@
         revealEls.forEach((el) => el.classList.add("visible"));
       }
 
-      // Kontaktformular via mailto an info@tanzmomente-ev.de
+      // Kontaktformular mit Validierung und mailto an info@tanzmomente-ev.de
       const contactForm = document.getElementById("contactForm");
       const formStatus = document.getElementById("formStatus");
-      if (contactForm && formStatus) {
-        contactForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const name = document.getElementById("name").value.trim();
-          const email = document.getElementById("email").value.trim();
-          const topic = document.getElementById("topic").value;
-          const message = document.getElementById("message").value.trim();
-          const privacyAccepted = document.getElementById("privacyAccept").checked;
+      contactForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name")?.value.trim() || "";
+        const email = document.getElementById("email")?.value.trim() || "";
+        const topic = document.getElementById("topic")?.value || "Anfrage";
+        const message = document.getElementById("message")?.value.trim() || "";
+        const privacyAccepted = Boolean(document.getElementById("privacyAccept")?.checked);
 
-          if (!name || !email || !message || !privacyAccepted) {
-            formStatus.className = "form-status error";
-            formStatus.textContent =
-              "Bitte fülle alle Pflichtfelder (*) aus und bestätige den Datenschutzhinweis.";
-            return;
-          }
+        if (!formStatus) return;
 
-          const subject = encodeURIComponent(`[TanzMomente e.V.] ${topic} — ${name}`);
-          const body = encodeURIComponent(
-            `Name / Einrichtung: ${name}\nE-Mail: ${email}\nAnliegen: ${topic}\n\nNachricht:\n${message}`
-          );
-          const targetEmail = "info@tanzmomente-ev.de";
-          const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        if (!name || !email || !message || !privacyAccepted) {
+          formStatus.className = "form-status error";
+          formStatus.textContent = "Bitte fülle alle Pflichtfelder (*) aus und bestätige den Datenschutzhinweis.";
+          return;
+        }
 
-          try {
-            window.location.href = mailtoHref;
-          } catch (err) {
-            // In manchen Sandbox-Frames wird mailto blockiert; der Link unten bleibt nutzbar.
-          }
+        const subject = encodeURIComponent(`[TanzMomente e.V.] ${topic} — ${name}`);
+        const body = encodeURIComponent(
+          `Name / Einrichtung: ${name}\nE-Mail: ${email}\nAnliegen: ${topic}\n\nNachricht:\n${message}`
+        );
+        const targetEmail = "info@tanzmomente-ev.de";
+        const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
 
-          formStatus.className = "form-status success";
-          formStatus.innerHTML =
-            `Deine Anfrage ist vorbereitet. Du kannst sie über dein E-Mail-Programm senden: ` +
-            `<a href="${mailtoHref}" style="text-decoration:underline;font-weight:700;">E-Mail jetzt öffnen</a> ` +
-            `(oder direkt an <strong>${targetEmail}</strong> schreiben).`;
-        });
-      }
+        try {
+          window.location.href = mailtoHref;
+        } catch (err) {
+          // Falls mailto im Vorschau-Iframe blockiert wird, bleibt der direkte Link unten verfügbar.
+        }
+
+        formStatus.className = "form-status success";
+        formStatus.innerHTML =
+          `Deine Anfrage ist vorbereitet. Du kannst sie direkt per E-Mail-Programm senden: ` +
+          `<a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">E-Mail jetzt öffnen</a> ` +
+          `(oder an <strong>${targetEmail}</strong> schreiben).`;
+      });
 
       // Impressum & Datenschutz Modal
       const modal = document.getElementById("legalModal");
@@ -1597,19 +1468,15 @@
       const imprintHtml = `
         <p><strong>TanzMomente e.V.</strong><br />
         Flensburg, Schleswig-Holstein</p>
-        <p><strong>Vertretungsberechtigter Vorstand (§ 26 BGB):</strong><br />
-        Perla Gallo (1. Vorsitzende), Brian Neuhöfer (2. Vorsitzender), Marc Rohde (Schatzmeister) — jeweils zwei Vorstandsmitglieder gemeinsam.</p>
         <p><strong>Kontakt:</strong><br />
         E-Mail: <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a></p>
-        <p><strong>Register &amp; Gemeinnützigkeit:</strong><br />
-        Vereinsregister: Amtsgericht Flensburg (VR-Nummer nach Eintragung ergänzen)<br />
-        Gemeinnützige Zwecke: Förderung von Kunst und Kultur (§ 52 Abs. 2 Nr. 5 AO) sowie der Altenhilfe (§ 52 Abs. 2 Nr. 4 AO).</p>
+        <p><strong>Gemeinnützigkeit:</strong><br />
+        Förderung von Kunst und Kultur (§ 52 Abs. 2 Nr. 5 AO) sowie der Altenhilfe (§ 52 Abs. 2 Nr. 4 AO).</p>
       `;
 
       const privacyHtml = `
-        <p>Beim Aufruf dieser Website über GitHub Pages werden technisch notwendige Verbindungsdaten (wie IP-Adresse, Zeitpunkt und Browserdaten) durch den Hosting-Anbieter verarbeitet, um die Seite auszuliefern und die Sicherheit zu gewährleisten.</p>
+        <p>Beim Aufruf dieser Website werden technisch notwendige Verbindungsdaten verarbeitet, um die Seite auszuliefern und die Sicherheit zu gewährleisten.</p>
         <p>Wenn du per E-Mail an <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a> oder über das Kontaktformular mit uns in Kontakt trittst, verwenden wir deine Angaben ausschließlich zur Bearbeitung deines Anliegens.</p>
-        <p><em>Hinweis:</em> Vor dem Go-Live bitte eure finale Datenschutzerklärung vervollständigen.</p>
       `;
 
       function openLegalDialog(title, html) {
@@ -1636,7 +1503,6 @@
         if (e.target === modal) modal.close();
       });
     } catch (error) {
-      // Top-level fallback for unexpected runtime issues
       document.querySelectorAll(".reveal").forEach((el) => {
         el.classList.add("visible");
       });
