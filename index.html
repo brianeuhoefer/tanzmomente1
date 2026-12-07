@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur &amp; Altenhilfe in Flensburg</title>
+  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur & Altenhilfe in Flensburg</title>
   <meta
     name="description"
     content="TanzMomente e.V. aus Flensburg verbindet improvisierten Tanz, Tanztheater und künstlerische Mitmach-Angebote mit Altenhilfe und kultureller Teilhabe in Seniorenheimen, Pflegeeinrichtungen und sozialen Orten."
   />
-  <!-- Google Fonts: Cormorant Garamond für Überschriften und Plus Jakarta Sans für Fließtext -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -17,7 +16,6 @@
   />
   <style>
     :root {
-      /* Farbpalette: Warmes Papier (#faf6f0 / #f2ebe1), Waldgrün (#275347) und Terrakotta (#c96a4b) */
       --bg: #faf6f0;
       --bg-alt: #f2ebe1;
       --surface: #ffffff;
@@ -89,15 +87,17 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
+      gap: 0.45rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 0.4rem 0.85rem;
+      padding: 0.38rem 0.8rem;
       border-radius: 999px;
+      line-height: 1.25;
+      max-width: 100%;
     }
 
     h1,
@@ -111,16 +111,16 @@
     }
 
     h1 {
-      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      font-size: clamp(2.2rem, 5vw, 4.1rem);
       letter-spacing: -0.01em;
     }
 
     h2 {
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
     }
 
     h3 {
-      font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+      font-size: clamp(1.4rem, 2.2vw, 1.8rem);
     }
 
     p {
@@ -132,9 +132,9 @@
     }
 
     .lead {
-      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+      font-size: clamp(1rem, 1.4vw, 1.18rem);
       color: var(--ink-muted);
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     /* Buttons */
@@ -142,11 +142,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
-      padding: 0.85rem 1.45rem;
+      gap: 0.5rem;
+      padding: 0.8rem 1.35rem;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: 1.5px solid transparent;
       cursor: pointer;
       transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
@@ -191,7 +191,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 246, 240, 0.94);
+      background: rgba(250, 246, 240, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -200,33 +200,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
-      gap: 1.25rem;
+      min-height: 68px;
+      gap: 1rem;
       position: relative;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       min-width: 0;
     }
 
     .brand-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      object-fit: cover;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      background: var(--primary-soft);
       flex-shrink: 0;
     }
 
     .brand-text strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       line-height: 1.05;
       white-space: nowrap;
@@ -234,7 +234,7 @@
 
     .brand-text span {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--ink-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -276,13 +276,13 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 1.25rem;
+      border-radius: 11px;
+      font-size: 1.2rem;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -293,7 +293,7 @@
 
     /* Hero */
     .hero {
-      padding: clamp(3rem, 6.5vw, 5.5rem) 0 clamp(2.8rem, 5.5vw, 4.5rem);
+      padding: clamp(2.2rem, 6vw, 5.2rem) 0 clamp(2.2rem, 5vw, 4.2rem);
       position: relative;
       overflow: hidden;
     }
@@ -301,8 +301,12 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(2rem, 4vw, 4rem);
+      gap: clamp(1.75rem, 4vw, 4rem);
       align-items: center;
+    }
+
+    .hero h1 {
+      margin-top: 0.85rem;
     }
 
     .hero h1 em {
@@ -311,34 +315,34 @@
     }
 
     .hero .lead {
-      margin-top: 1.2rem;
-      margin-bottom: 1.8rem;
+      margin-top: 1rem;
+      margin-bottom: 1.45rem;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-bottom: 2.2rem;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
     }
 
     .hero-highlights {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      padding-top: 1.5rem;
+      gap: 0.85rem;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--border);
     }
 
     .stat strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--primary);
     }
 
     .stat span {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
@@ -346,7 +350,7 @@
       background: linear-gradient(160deg, var(--primary) 0%, #17332b 100%);
       color: #fff;
       border-radius: var(--radius-lg);
-      padding: 1.6rem;
+      padding: 1.4rem;
       box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
@@ -372,12 +376,12 @@
     .quote-badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.14);
-      padding: 0.35rem 0.75rem;
+      padding: 0.32rem 0.7rem;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
     .video-frame {
@@ -385,7 +389,7 @@
       overflow: hidden;
       background: #121815;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
 
     .video-frame video {
@@ -396,9 +400,9 @@
     }
 
     .quote-card blockquote {
-      margin: 0 0 0.9rem;
+      margin: 0 0 0.8rem;
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+      font-size: clamp(1.3rem, 2.1vw, 1.7rem);
       line-height: 1.25;
       font-style: italic;
     }
@@ -406,13 +410,13 @@
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
     }
 
     .pill {
-      font-size: 0.8rem;
-      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -420,7 +424,7 @@
 
     /* Sections */
     section {
-      padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+      padding: clamp(2.8rem, 6vw, 5.2rem) 0;
     }
 
     section:nth-of-type(even) {
@@ -429,25 +433,25 @@
 
     .section-head {
       max-width: 720px;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
     .section-head h2 {
-      margin-top: 0.75rem;
-      margin-bottom: 0.75rem;
+      margin-top: 0.65rem;
+      margin-bottom: 0.65rem;
     }
 
     .cards-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.35rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.75rem;
+      padding: 1.5rem;
       box-shadow: var(--shadow-sm);
       transition: transform var(--transition), box-shadow var(--transition);
     }
@@ -458,64 +462,54 @@
     }
 
     .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: var(--primary-soft);
       color: var(--primary);
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
     }
 
     .card h3 {
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
 
     .card p {
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .photo-card {
       padding: 0;
       overflow: hidden;
-      background: var(--primary-soft);
     }
 
     .photo-card img {
       width: 100%;
-      height: 250px;
+      height: 240px;
       object-fit: cover;
       object-position: center 20%;
-    }
-
-    .photo-name {
-      padding: 0.95rem 1.25rem;
-      background: var(--surface);
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: var(--ink);
     }
 
     /* Filterable Offers */
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.8rem;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
     }
 
     .filter-btn {
-      padding: 0.55rem 1.05rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       transition: all var(--transition);
@@ -530,20 +524,20 @@
 
     .tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.7rem;
     }
 
     .info-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.75rem;
+      padding: 1.5rem;
       box-shadow: var(--shadow-sm);
     }
 
@@ -552,13 +546,13 @@
       margin: 1rem 0 0;
       padding: 0;
       display: grid;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .checklist li {
       position: relative;
-      padding-left: 1.6rem;
-      font-size: 0.95rem;
+      padding-left: 1.5rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
     }
 
@@ -574,7 +568,7 @@
     /* FAQ */
     .faq-list {
       display: grid;
-      gap: 0.9rem;
+      gap: 0.8rem;
       max-width: 860px;
     }
 
@@ -582,11 +576,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 1.1rem 1.35rem;
+      padding: 1rem 1.2rem;
     }
 
     summary {
       font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -601,9 +596,10 @@
 
     summary::after {
       content: "+";
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--primary);
       line-height: 1;
+      flex-shrink: 0;
     }
 
     details[open] summary::after {
@@ -611,22 +607,22 @@
     }
 
     details p {
-      margin-top: 0.85rem;
+      margin-top: 0.75rem;
       color: var(--ink-muted);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
     }
 
     /* Contact Form */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .form-field {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .form-field.full {
@@ -642,7 +638,7 @@
     select,
     textarea {
       width: 100%;
-      padding: 0.8rem 0.95rem;
+      padding: 0.75rem 0.9rem;
       border-radius: var(--radius-sm);
       border: 1px solid #cfc4b8;
       background: var(--bg);
@@ -661,21 +657,22 @@
     .checkbox-row {
       display: flex;
       align-items: flex-start;
-      gap: 0.65rem;
-      font-size: 0.88rem;
+      gap: 0.6rem;
+      font-size: 0.86rem;
       color: var(--ink-muted);
     }
 
     .checkbox-row input {
       width: auto;
       margin-top: 0.25rem;
+      flex-shrink: 0;
     }
 
     .form-status {
       margin-top: 1rem;
-      padding: 0.9rem 1.1rem;
+      padding: 0.85rem 1rem;
       border-radius: var(--radius-sm);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: none;
     }
 
@@ -697,28 +694,28 @@
     footer {
       background: #17211d;
       color: #e6ebe8;
-      padding: 3rem 0 2rem;
+      padding: 2.5rem 0 1.75rem;
       font-size: 0.9rem;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 2rem;
-      padding-bottom: 2rem;
+      gap: 1.75rem;
+      padding-bottom: 1.75rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     footer h4 {
       color: #fff;
-      font-size: 1.35rem;
-      margin-bottom: 0.8rem;
+      font-size: 1.3rem;
+      margin-bottom: 0.7rem;
     }
 
     footer a {
       color: #c7d4ce;
       display: inline-block;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
     }
 
     footer a:hover {
@@ -730,18 +727,18 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 1rem;
-      padding-top: 1.5rem;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
       font-size: 0.82rem;
       color: #9fb0a8;
     }
 
     /* Modal */
     dialog {
-      width: min(720px, calc(100% - 2rem));
+      width: min(720px, calc(100% - 1.5rem));
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 2rem;
+      padding: 1.5rem;
       background: var(--surface);
       color: var(--ink);
       box-shadow: var(--shadow-md);
@@ -757,7 +754,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
 
     .close-btn {
@@ -773,8 +770,8 @@
     /* Reveal animation */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
     .reveal.visible {
@@ -782,10 +779,10 @@
       transform: translateY(0);
     }
 
-    /* Responsive & Mobile Navigation (< 980px) */
+    /* Responsive & Mobile Navigation */
     @media (max-width: 980px) {
       .container {
-        width: min(var(--container), calc(100% - 1.5rem));
+        width: min(var(--container), calc(100% - 1.25rem));
       }
 
       .hero-grid,
@@ -805,18 +802,18 @@
       nav ul {
         display: none;
         position: fixed;
-        top: 76px;
+        top: 68px;
         left: 0;
         right: 0;
-        max-height: calc(100dvh - 76px);
+        max-height: calc(100dvh - 68px);
         overflow-y: auto;
         background: var(--surface);
         flex-direction: column;
         align-items: stretch;
-        padding: 1rem 1.25rem 1.5rem;
+        padding: 0.85rem 1rem 1.25rem;
         border-bottom: 1px solid var(--border);
         box-shadow: var(--shadow-md);
-        gap: 0.25rem;
+        gap: 0.2rem;
         z-index: 49;
       }
 
@@ -827,10 +824,10 @@
       nav ul li a {
         display: flex;
         align-items: center;
-        min-height: 46px;
-        padding: 0.4rem 0.6rem;
+        min-height: 44px;
+        padding: 0.35rem 0.6rem;
         border-radius: var(--radius-sm);
-        font-size: 1rem;
+        font-size: 0.98rem;
       }
 
       nav ul li a:hover {
@@ -840,9 +837,9 @@
       .mobile-cta {
         display: flex;
         flex-direction: column;
-        gap: 0.65rem;
-        margin-top: 0.75rem;
-        padding-top: 0.9rem;
+        gap: 0.55rem;
+        margin-top: 0.65rem;
+        padding-top: 0.8rem;
         border-top: 1px solid var(--border);
       }
 
@@ -853,11 +850,43 @@
 
     @media (max-width: 600px) {
       .brand-text strong {
-        font-size: 1.2rem;
+        font-size: 1.18rem;
       }
 
       .brand-text span {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
+      }
+
+      .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        padding: 0.34rem 0.68rem;
+      }
+
+      h1 {
+        font-size: 2.15rem;
+        line-height: 1.06;
+      }
+
+      h2 {
+        font-size: 1.75rem;
+      }
+
+      .hero .lead,
+      .section-head .lead {
+        font-size: 0.96rem;
+        line-height: 1.58;
+      }
+
+      .hero-cta {
+        gap: 0.55rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+        padding: 0.72rem 1.1rem;
+        font-size: 0.9rem;
       }
 
       .hero-highlights,
@@ -865,8 +894,22 @@
         grid-template-columns: 1fr;
       }
 
-      .hero-cta .btn {
-        width: 100%;
+      .hero-highlights {
+        gap: 0.6rem;
+        padding-top: 1rem;
+      }
+
+      .hero-visual {
+        padding: 1.1rem;
+        border-radius: 20px;
+      }
+
+      .card {
+        padding: 1.25rem;
+      }
+
+      .photo-card img {
+        height: 210px;
       }
     }
   </style>
@@ -875,10 +918,10 @@
   <header>
     <div class="container nav-wrap">
       <a href="#top" class="brand" aria-label="TanzMomente e.V. Startseite">
-        <img src="logo.jpeg" alt="TanzMomente e.V. Logo" class="brand-logo" data-silent-asset="logo.jpeg" data-initials="TM" />
+        <img src="logo.jpeg" alt="TanzMomente e.V. Logo" class="brand-logo" />
         <div class="brand-text">
           <strong>TanzMomente e.V.</strong>
-          <span>Flensburg · Kunst, Kultur &amp; Altenhilfe</span>
+          <span>Flensburg · Kunst, Kultur & Altenhilfe</span>
         </div>
       </a>
 
@@ -919,7 +962,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="reveal">
-          <span class="eyebrow">Gemeinnütziger Verein · Sitz in Flensburg</span>
+          <span class="eyebrow">TanzMomente e.V. · Flensburg</span>
           <h1>Bewegung, die verbindet — <em>improvisierter Tanz</em> für alle Generationen.</h1>
           <p class="lead">
             <strong>TanzMomente e.V.</strong> fördert Kunst und Kultur sowie die Altenhilfe in Flensburg und Umgebung:
@@ -933,11 +976,11 @@
           <div class="hero-highlights">
             <div class="stat">
               <strong>§ 52 AO</strong>
-              <span>Kunst &amp; Kultur sowie Altenhilfe</span>
+              <span>Kunst & Kultur sowie Altenhilfe</span>
             </div>
             <div class="stat">
               <strong>Generationen</strong>
-              <span>Inklusiver &amp; nahbarer Austausch</span>
+              <span>Inklusiver & nahbarer Austausch</span>
             </div>
             <div class="stat">
               <strong>Flensburg</strong>
@@ -946,11 +989,11 @@
           </div>
         </div>
 
-        <aside class="hero-visual reveal" aria-label="Leitgedanke von TanzMomente e.V.">
+        <aside class="hero-visual reveal" aria-label="Videoeinblick und Leitgedanke von TanzMomente e.V.">
           <div class="quote-card">
             <span class="quote-badge">Leitgedanke</span>
             <div class="video-frame">
-              <video id="heroVideo" controls playsinline preload="metadata" poster="gruppe1.jpeg">
+              <video controls playsinline preload="metadata" poster="gruppe1.jpeg">
                 <source src="video.mp4" type="video/mp4" />
                 Dein Browser unterstützt das Video-Format nicht.
               </video>
@@ -965,7 +1008,7 @@
             <div class="pill-row">
               <span class="pill">Improvisierter Tanz</span>
               <span class="pill">Tanztheater</span>
-              <span class="pill">Senioren- &amp; Pflegeheime</span>
+              <span class="pill">Senioren- & Pflegeheime</span>
               <span class="pill">Kulturelle Teilhabe</span>
             </div>
           </div>
@@ -988,7 +1031,7 @@
         <div class="cards-3">
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">01</div>
-            <h3>Improvisation &amp; Tanztheater</h3>
+            <h3>Improvisation & Tanztheater</h3>
             <p>
               Authentische, ausdrucksstarke Performances und szenische Momente, die Emotionen wecken, Erinnerungen
               ansprechen und kulturelle Vielfalt erlebbar machen.
@@ -997,7 +1040,7 @@
 
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">02</div>
-            <h3>Wärme &amp; Würde in der Altenhilfe</h3>
+            <h3>Wärme & Würde in der Altenhilfe</h3>
             <p>
               Sanfte, ressourcenorientierte Bewegungs- und Sinnesangebote, die Freude, Selbstwirksamkeit und
               gemeinschaftliche Momente im Alltag von Pflege- und Senioreneinrichtungen stärken.
@@ -1021,7 +1064,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Unsere Formate</span>
-          <h2>Passende Angebote für Einrichtungen &amp; Partner</h2>
+          <h2>Passende Angebote für Einrichtungen & Partner</h2>
           <p class="lead">
             Wähle eine Kategorie aus, um zu sehen, wie unsere Formate in der Praxis gestaltet sind.
           </p>
@@ -1029,14 +1072,14 @@
 
         <div class="filters" role="tablist" aria-label="Angebote filtern">
           <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Alle Formate</button>
-          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren &amp; Pflege</button>
-          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen &amp; Soziales</button>
-          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst &amp; Begegnung</button>
+          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren & Pflege</button>
+          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen & Soziales</button>
+          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst & Begegnung</button>
         </div>
 
         <div class="cards-3" id="offersGrid">
           <article class="card reveal" data-category="altenhilfe">
-            <span class="tag">Senioren &amp; Pflege</span>
+            <span class="tag">Senioren & Pflege</span>
             <h3>Bewegte Momente im Alltag</h3>
             <p>
               Sanfte, niedrigschwellige Tanz- und Musikimpulse für Seniorinnen und Senioren — auch im Sitzen oder
@@ -1045,7 +1088,7 @@
           </article>
 
           <article class="card reveal" data-category="kultur">
-            <span class="tag">Kunst &amp; Begegnung</span>
+            <span class="tag">Kunst & Begegnung</span>
             <h3>Improvisierte Tanzperformances</h3>
             <p>
               Kurzperformances und Tanztheater-Szenen, die direkt auf den Raum und das Publikum reagieren und
@@ -1054,7 +1097,7 @@
           </article>
 
           <article class="card reveal" data-category="bildung">
-            <span class="tag">Schulen &amp; Soziales</span>
+            <span class="tag">Schulen & Soziales</span>
             <h3>Generationen-Workshops</h3>
             <p>
               Gemeinsame kreative Sessions mit Schülerinnen, Schülern und sozialen Gruppen, in denen durch
@@ -1070,57 +1113,57 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Impressionen</span>
-          <h2>Momente aus Gruppen &amp; Begegnungen</h2>
+          <h2>Momente aus Gruppen & Begegnungen</h2>
           <p class="lead">
             Eindrücke aus gemeinsamen Bewegungsrunden und aus TanzMomente e.V. in Flensburg.
           </p>
         </div>
 
-        <div class="cards-3" style="margin-bottom: 2.5rem;">
+        <div class="cards-3" style="margin-bottom: 2rem;">
           <article class="card photo-card reveal">
-            <img src="gruppe1.jpeg" alt="Tanzgruppe 1" data-silent-asset="gruppe1.jpeg" data-initials="01" />
+            <img src="gruppe1.jpeg" alt="Tanzgruppe 1" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="gruppe2.jpeg" alt="Tanzgruppe 2" data-silent-asset="gruppe2.jpeg" data-initials="02" />
+            <img src="gruppe2.jpeg" alt="Tanzgruppe 2" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="gruppe3.jpeg" alt="Tanzgruppe 3" data-silent-asset="gruppe3.jpeg" data-initials="03" />
+            <img src="gruppe3.jpeg" alt="Tanzgruppe 3" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="gruppe4.jpeg" alt="Tanzgruppe 4" data-silent-asset="gruppe4.jpeg" data-initials="04" />
+            <img src="gruppe4.jpeg" alt="Tanzgruppe 4" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="gruppe5.jpeg" alt="Tanzgruppe 5" data-silent-asset="gruppe5.jpeg" data-initials="05" />
+            <img src="gruppe5.jpeg" alt="Tanzgruppe 5" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="gruppe6.jpeg" alt="Tanzgruppe 6" data-silent-asset="gruppe6.jpeg" data-initials="06" />
+            <img src="gruppe6.jpeg" alt="Tanzgruppe 6" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="gruppe7.jpeg" alt="Tanzgruppe 7" data-silent-asset="gruppe7.jpeg" data-initials="07" />
+            <img src="gruppe7.jpeg" alt="Tanzgruppe 7" />
           </article>
         </div>
 
         <div class="cards-3">
           <article class="card photo-card reveal">
-            <img src="perla1.jpeg" alt="Perla" data-silent-asset="perla1.jpeg" data-initials="P" />
+            <img src="perla1.jpeg" alt="Perla" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="perla2.jpeg" alt="Perla" data-silent-asset="perla2.jpeg" data-initials="P" />
+            <img src="perla2.jpeg" alt="Perla" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="alice1.jpeg" alt="Alice" data-silent-asset="alice1.jpeg" data-initials="A" />
+            <img src="alice1.jpeg" alt="Alice" />
           </article>
 
           <article class="card photo-card reveal">
-            <img src="kollegin1.jpeg" alt="TanzMomente e.V." data-silent-asset="kollegin1.jpeg" data-initials="TM" />
+            <img src="kollegin1.jpeg" alt="TanzMomente e.V." />
           </article>
         </div>
       </div>
@@ -1131,7 +1174,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Gemeinsam gestalten</span>
-          <h2>Mitmachen, Kooperieren &amp; Fördern</h2>
+          <h2>Mitmachen, Kooperieren & Fördern</h2>
           <p class="lead">
             TanzMomente e.V. verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne der
             Abgabenordnung (Kunst und Kultur sowie Altenhilfe).
@@ -1150,7 +1193,7 @@
             <li><strong>Fördermitgliedschaft:</strong> Die Vereinsarbeit dauerhaft ideell oder finanziell unterstützen</li>
             <li><strong>Selbstlosigkeit:</strong> Vereinsmittel fließen ausschließlich in satzungsgemäße Zwecke</li>
           </ul>
-          <div style="margin-top: 1.4rem;">
+          <div style="margin-top: 1.3rem;">
             <a href="#kontakt" class="btn btn-accent">Kontakt aufnehmen</a>
           </div>
         </div>
@@ -1162,7 +1205,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Häufige Fragen</span>
-          <h2>Kurz &amp; klar beantwortet</h2>
+          <h2>Kurz & klar beantwortet</h2>
         </div>
 
         <div class="faq-list reveal">
@@ -1222,7 +1265,7 @@
                 <label for="topic">Anliegen</label>
                 <select id="topic" name="topic">
                   <option value="Angebot in Einrichtung">Angebot für Senioren-, Pflege- oder soziale Einrichtung</option>
-                  <option value="Kultur &amp; Kooperation">Künstlerische Kooperation / Tanzperformance</option>
+                  <option value="Kultur & Kooperation">Künstlerische Kooperation / Tanzperformance</option>
                   <option value="Mitgliedschaft">Mitgliedschaft / Fördermitgliedschaft</option>
                   <option value="Allgemeine Frage">Allgemeine Frage</option>
                 </select>
@@ -1250,7 +1293,7 @@
               </div>
             </div>
 
-            <div style="margin-top: 1.3rem;">
+            <div style="margin-top: 1.2rem;">
               <button type="submit" class="btn btn-primary">Anfrage vorbereiten / absenden</button>
             </div>
 
@@ -1305,205 +1348,133 @@
   </dialog>
 
   <script>
-    try {
-      // Aktuelles Jahr im Footer setzen
-      const yearEl = document.getElementById("year");
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-      }
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-      // Stille visuelle SVG-Fallbacks im Hintergrund, falls eine Bilddatei im Iframe nicht geladen werden kann
-      function createSilentFallbackSvg(initials, isLogo) {
-        const w = isLogo ? 120 : 640;
-        const h = isLogo ? 120 : 420;
-        const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-            <rect width="100%" height="100%" fill="#e4efe9"/>
-            <circle cx="${w * 0.82}" cy="${h * 0.22}" r="${Math.min(w, h) * 0.24}" fill="#c96a4b" fill-opacity="0.22"/>
-            <circle cx="${w * 0.22}" cy="${h * 0.78}" r="${Math.min(w, h) * 0.18}" fill="#275347" fill-opacity="0.12"/>
-            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#275347" font-family="Georgia, serif" font-size="${isLogo ? 40 : 68}" font-weight="600">${initials}</text>
-          </svg>
-        `.trim();
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-      }
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
 
-      document.querySelectorAll("img[data-silent-asset]").forEach((img) => {
-        img.addEventListener("error", () => {
-          const initials = img.getAttribute("data-initials") || "TM";
-          const isLogo = img.classList.contains("brand-logo");
-          const fallbackSrc = createSilentFallbackSvg(initials, isLogo);
-          if (img.src !== fallbackSrc) {
-            img.src = fallbackSrc;
+    function closeMobileMenu() {
+      navMenu.classList.remove("open");
+      burgerBtn.setAttribute("aria-expanded", "false");
+      burgerBtn.textContent = "☰";
+      burgerBtn.setAttribute("aria-label", "Menü öffnen");
+    }
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      burgerBtn.setAttribute("aria-expanded", String(isOpen));
+      burgerBtn.textContent = isOpen ? "✕" : "☰";
+      burgerBtn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navMenu.classList.contains("open")) {
+        closeMobileMenu();
+      }
+    });
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const offerCards = document.querySelectorAll("#offersGrid .card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        const filter = btn.dataset.filter;
+        offerCards.forEach((card) => {
+          const matches = filter === "all" || card.dataset.category === filter;
+          card.style.display = matches ? "" : "none";
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
           }
         });
-      });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-      // Stiller Poster-Fallback für das Video im Vorschau-Iframe, falls gruppe1.jpeg oder video.mp4 nicht vorliegen
-      const heroVideo = document.getElementById("heroVideo");
-      if (heroVideo) {
-        const silentPoster = createSilentFallbackSvg("TM", false);
-        const testPosterImg = new Image();
-        testPosterImg.onerror = () => {
-          heroVideo.poster = silentPoster;
-        };
-        testPosterImg.src = "gruppe1.jpeg";
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const topic = document.getElementById("topic").value;
+      const message = document.getElementById("message").value.trim();
+      const privacyAccepted = document.getElementById("privacyAccept").checked;
+
+      if (!name || !email || !message || !privacyAccepted) {
+        formStatus.className = "form-status error";
+        formStatus.textContent = "Bitte fülle alle Pflichtfelder (*) aus und bestätige den Datenschutzhinweis.";
+        return;
       }
 
-      // Mobile Navigation inkl. Escape-Unterstützung
-      const burgerBtn = document.getElementById("burgerBtn");
-      const navMenu = document.getElementById("navMenu");
+      const subject = encodeURIComponent(`[TanzMomente e.V.] ${topic} — ${name}`);
+      const body = encodeURIComponent(
+        `Name / Einrichtung: ${name}\nE-Mail: ${email}\nAnliegen: ${topic}\n\nNachricht:\n${message}`
+      );
+      const targetEmail = "info@tanzmomente-ev.de";
+      const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoHref;
 
-      function closeMobileMenu() {
-        if (!burgerBtn || !navMenu) return;
-        navMenu.classList.remove("open");
-        burgerBtn.setAttribute("aria-expanded", "false");
-        burgerBtn.textContent = "☰";
-        burgerBtn.setAttribute("aria-label", "Menü öffnen");
-      }
+      formStatus.className = "form-status success";
+      formStatus.innerHTML =
+        `Deine Anfrage ist vorbereitet. Du kannst sie direkt per E-Mail-Programm senden: ` +
+        `<a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">E-Mail jetzt öffnen</a> ` +
+        `(oder an <strong>${targetEmail}</strong> schreiben).`;
+    });
 
-      burgerBtn?.addEventListener("click", () => {
-        if (!navMenu) return;
-        const isOpen = navMenu.classList.toggle("open");
-        burgerBtn.setAttribute("aria-expanded", String(isOpen));
-        burgerBtn.textContent = isOpen ? "✕" : "☰";
-        burgerBtn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
-      });
+    const modal = document.getElementById("legalModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
 
-      navMenu?.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", closeMobileMenu);
-      });
+    const imprintHtml = `
+      <p><strong>TanzMomente e.V.</strong><br />
+      Flensburg, Schleswig-Holstein</p>
+      <p><strong>Kontakt:</strong><br />
+      E-Mail: <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a></p>
+      <p><strong>Gemeinnützigkeit:</strong><br />
+      Förderung von Kunst und Kultur (§ 52 Abs. 2 Nr. 5 AO) sowie der Altenhilfe (§ 52 Abs. 2 Nr. 4 AO).</p>
+    `;
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && navMenu?.classList.contains("open")) {
-          closeMobileMenu();
-        }
-      });
+    const privacyHtml = `
+      <p>Beim Aufruf dieser Website werden technisch notwendige Verbindungsdaten verarbeitet, um die Seite auszuliefern und die Sicherheit zu gewährleisten.</p>
+      <p>Wenn du per E-Mail an <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a> oder über das Kontaktformular mit uns in Kontakt trittst, verwenden wir deine Angaben ausschließlich zur Bearbeitung deines Anliegens.</p>
+    `;
 
-      // Angebotsfilter
-      const filterButtons = document.querySelectorAll(".filter-btn");
-      const offerCards = document.querySelectorAll("#offersGrid .card");
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterButtons.forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          const filter = btn.dataset.filter;
-          offerCards.forEach((card) => {
-            const matches = filter === "all" || card.dataset.category === filter;
-            card.style.display = matches ? "" : "none";
-          });
-        });
-      });
+    document.getElementById("openImprint").addEventListener("click", (e) => {
+      e.preventDefault();
+      modalTitle.textContent = "Impressum";
+      modalBody.innerHTML = imprintHtml;
+      modal.showModal();
+    });
 
-      // Scroll Reveal
-      const revealEls = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08 }
-        );
-        revealEls.forEach((el) => observer.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add("visible"));
-      }
+    document.getElementById("openPrivacy").addEventListener("click", (e) => {
+      e.preventDefault();
+      modalTitle.textContent = "Datenschutzerklärung";
+      modalBody.innerHTML = privacyHtml;
+      modal.showModal();
+    });
 
-      // Kontaktformular mit Validierung und mailto an info@tanzmomente-ev.de
-      const contactForm = document.getElementById("contactForm");
-      const formStatus = document.getElementById("formStatus");
-      contactForm?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("name")?.value.trim() || "";
-        const email = document.getElementById("email")?.value.trim() || "";
-        const topic = document.getElementById("topic")?.value || "Anfrage";
-        const message = document.getElementById("message")?.value.trim() || "";
-        const privacyAccepted = Boolean(document.getElementById("privacyAccept")?.checked);
-
-        if (!formStatus) return;
-
-        if (!name || !email || !message || !privacyAccepted) {
-          formStatus.className = "form-status error";
-          formStatus.textContent = "Bitte fülle alle Pflichtfelder (*) aus und bestätige den Datenschutzhinweis.";
-          return;
-        }
-
-        const subject = encodeURIComponent(`[TanzMomente e.V.] ${topic} — ${name}`);
-        const body = encodeURIComponent(
-          `Name / Einrichtung: ${name}\nE-Mail: ${email}\nAnliegen: ${topic}\n\nNachricht:\n${message}`
-        );
-        const targetEmail = "info@tanzmomente-ev.de";
-        const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-
-        try {
-          window.location.href = mailtoHref;
-        } catch (err) {
-          // Falls mailto im Vorschau-Iframe blockiert wird, bleibt der direkte Link unten verfügbar.
-        }
-
-        formStatus.className = "form-status success";
-        formStatus.innerHTML =
-          `Deine Anfrage ist vorbereitet. Du kannst sie direkt per E-Mail-Programm senden: ` +
-          `<a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">E-Mail jetzt öffnen</a> ` +
-          `(oder an <strong>${targetEmail}</strong> schreiben).`;
-      });
-
-      // Impressum & Datenschutz Modal
-      const modal = document.getElementById("legalModal");
-      const modalTitle = document.getElementById("modalTitle");
-      const modalBody = document.getElementById("modalBody");
-      const closeModal = document.getElementById("closeModal");
-
-      const imprintHtml = `
-        <p><strong>TanzMomente e.V.</strong><br />
-        Flensburg, Schleswig-Holstein</p>
-        <p><strong>Kontakt:</strong><br />
-        E-Mail: <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a></p>
-        <p><strong>Gemeinnützigkeit:</strong><br />
-        Förderung von Kunst und Kultur (§ 52 Abs. 2 Nr. 5 AO) sowie der Altenhilfe (§ 52 Abs. 2 Nr. 4 AO).</p>
-      `;
-
-      const privacyHtml = `
-        <p>Beim Aufruf dieser Website werden technisch notwendige Verbindungsdaten verarbeitet, um die Seite auszuliefern und die Sicherheit zu gewährleisten.</p>
-        <p>Wenn du per E-Mail an <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a> oder über das Kontaktformular mit uns in Kontakt trittst, verwenden wir deine Angaben ausschließlich zur Bearbeitung deines Anliegens.</p>
-      `;
-
-      function openLegalDialog(title, html) {
-        if (!modal || !modalTitle || !modalBody) return;
-        modalTitle.textContent = title;
-        modalBody.innerHTML = html;
-        if (typeof modal.showModal === "function") {
-          modal.showModal();
-        }
-      }
-
-      document.getElementById("openImprint")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        openLegalDialog("Impressum", imprintHtml);
-      });
-
-      document.getElementById("openPrivacy")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        openLegalDialog("Datenschutzerklärung", privacyHtml);
-      });
-
-      closeModal?.addEventListener("click", () => modal?.close());
-      modal?.addEventListener("click", (e) => {
-        if (e.target === modal) modal.close();
-      });
-    } catch (error) {
-      document.querySelectorAll(".reveal").forEach((el) => {
-        el.classList.add("visible");
-      });
-    }
+    document.getElementById("closeModal").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
   </script>
 </body>
 </html>
