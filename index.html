@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur &amp; Altenhilfe in Flensburg</title>
+  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur & Altenhilfe in Flensburg</title>
   <meta
     name="description"
     content="TanzMomente e.V. aus Flensburg verbindet improvisierten Tanz, Tanztheater und künstlerische Mitmach-Angebote mit Altenhilfe und kultureller Teilhabe in Seniorenheimen, Pflegeeinrichtungen und sozialen Orten."
@@ -282,9 +282,20 @@
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 11px;
-      font-size: 1.2rem;
       cursor: pointer;
       flex-shrink: 0;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .burger:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .burger svg {
+      width: 20px;
+      height: 20px;
+      display: block;
     }
 
     .mobile-cta {
@@ -921,7 +932,7 @@
         <img src="logo.jpeg" alt="TanzMomente e.V. Logo" class="brand-logo" />
         <div class="brand-text">
           <strong>TanzMomente e.V.</strong>
-          <span>Flensburg · Kunst, Kultur &amp; Altenhilfe</span>
+          <span>Flensburg · Kunst, Kultur & Altenhilfe</span>
         </div>
       </a>
 
@@ -934,7 +945,11 @@
           aria-controls="navMenu"
           aria-label="Menü öffnen"
         >
-          ☰
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
         </button>
         <ul id="navMenu">
           <li><a href="#mission">Mission</a></li>
@@ -976,11 +991,11 @@
           <div class="hero-highlights">
             <div class="stat">
               <strong>§ 52 AO</strong>
-              <span>Kunst &amp; Kultur sowie Altenhilfe</span>
+              <span>Kunst & Kultur sowie Altenhilfe</span>
             </div>
             <div class="stat">
               <strong>Generationen</strong>
-              <span>Inklusiver &amp; nahbarer Austausch</span>
+              <span>Inklusiver & nahbarer Austausch</span>
             </div>
             <div class="stat">
               <strong>Flensburg</strong>
@@ -1008,7 +1023,7 @@
             <div class="pill-row">
               <span class="pill">Improvisierter Tanz</span>
               <span class="pill">Tanztheater</span>
-              <span class="pill">Senioren- &amp; Pflegeheime</span>
+              <span class="pill">Senioren- & Pflegeheime</span>
               <span class="pill">Kulturelle Teilhabe</span>
             </div>
           </div>
@@ -1031,7 +1046,7 @@
         <div class="cards-3">
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">01</div>
-            <h3>Improvisation &amp; Tanztheater</h3>
+            <h3>Improvisation & Tanztheater</h3>
             <p>
               Authentische, ausdrucksstarke Performances und szenische Momente, die Emotionen wecken, Erinnerungen
               ansprechen und kulturelle Vielfalt erlebbar machen.
@@ -1040,7 +1055,7 @@
 
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">02</div>
-            <h3>Wärme &amp; Würde in der Altenhilfe</h3>
+            <h3>Wärme & Würde in der Altenhilfe</h3>
             <p>
               Sanfte, ressourcenorientierte Bewegungs- und Sinnesangebote, die Freude, Selbstwirksamkeit und
               gemeinschaftliche Momente im Alltag von Pflege- und Senioreneinrichtungen stärken.
@@ -1064,7 +1079,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Unsere Formate</span>
-          <h2>Passende Angebote für Einrichtungen &amp; Partner</h2>
+          <h2>Passende Angebote für Einrichtungen & Partner</h2>
           <p class="lead">
             Wähle eine Kategorie aus, um zu sehen, wie unsere Formate in der Praxis gestaltet sind.
           </p>
@@ -1072,14 +1087,14 @@
 
         <div class="filters" role="tablist" aria-label="Angebote filtern">
           <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Alle Formate</button>
-          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren &amp; Pflege</button>
-          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen &amp; Soziales</button>
-          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst &amp; Begegnung</button>
+          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren & Pflege</button>
+          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen & Soziales</button>
+          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst & Begegnung</button>
         </div>
 
         <div class="cards-3" id="offersGrid">
           <article class="card reveal" data-category="altenhilfe">
-            <span class="tag">Senioren &amp; Pflege</span>
+            <span class="tag">Senioren & Pflege</span>
             <h3>Bewegte Momente im Alltag</h3>
             <p>
               Sanfte, niedrigschwellige Tanz- und Musikimpulse für Seniorinnen und Senioren — auch im Sitzen oder
@@ -1088,7 +1103,7 @@
           </article>
 
           <article class="card reveal" data-category="kultur">
-            <span class="tag">Kunst &amp; Begegnung</span>
+            <span class="tag">Kunst & Begegnung</span>
             <h3>Improvisierte Tanzperformances</h3>
             <p>
               Kurzperformances und Tanztheater-Szenen, die direkt auf den Raum und das Publikum reagieren und
@@ -1097,7 +1112,7 @@
           </article>
 
           <article class="card reveal" data-category="bildung">
-            <span class="tag">Schulen &amp; Soziales</span>
+            <span class="tag">Schulen & Soziales</span>
             <h3>Generationen-Workshops</h3>
             <p>
               Gemeinsame kreative Sessions mit Schülerinnen, Schülern und sozialen Gruppen, in denen durch
@@ -1113,7 +1128,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Impressionen</span>
-          <h2>Momente aus Gruppen &amp; Begegnungen</h2>
+          <h2>Momente aus Gruppen & Begegnungen</h2>
           <p class="lead">
             Eindrücke aus gemeinsamen Bewegungsrunden und aus TanzMomente e.V. in Flensburg.
           </p>
@@ -1166,7 +1181,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Gemeinsam gestalten</span>
-          <h2>Mitmachen, Kooperieren &amp; Fördern</h2>
+          <h2>Mitmachen, Kooperieren & Fördern</h2>
           <p class="lead">
             TanzMomente e.V. verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne der
             Abgabenordnung (Kunst und Kultur sowie Altenhilfe).
@@ -1197,7 +1212,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Häufige Fragen</span>
-          <h2>Kurz &amp; klar beantwortet</h2>
+          <h2>Kurz & klar beantwortet</h2>
         </div>
 
         <div class="faq-list reveal">
@@ -1257,7 +1272,7 @@
                 <label for="topic">Anliegen</label>
                 <select id="topic" name="topic">
                   <option value="Angebot in Einrichtung">Angebot für Senioren-, Pflege- oder soziale Einrichtung</option>
-                  <option value="Kultur &amp; Kooperation">Künstlerische Kooperation / Tanzperformance</option>
+                  <option value="Kultur & Kooperation">Künstlerische Kooperation / Tanzperformance</option>
                   <option value="Mitgliedschaft">Mitgliedschaft / Fördermitgliedschaft</option>
                   <option value="Allgemeine Frage">Allgemeine Frage</option>
                 </select>
@@ -1345,17 +1360,32 @@
     const burgerBtn = document.getElementById("burgerBtn");
     const navMenu = document.getElementById("navMenu");
 
+    const burgerIconSvg = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    `;
+
+    const closeIconSvg = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    `;
+
     function closeMobileMenu() {
       navMenu.classList.remove("open");
       burgerBtn.setAttribute("aria-expanded", "false");
-      burgerBtn.textContent = "☰";
+      burgerBtn.innerHTML = burgerIconSvg;
       burgerBtn.setAttribute("aria-label", "Menü öffnen");
     }
 
     burgerBtn.addEventListener("click", () => {
       const isOpen = navMenu.classList.toggle("open");
       burgerBtn.setAttribute("aria-expanded", String(isOpen));
-      burgerBtn.textContent = isOpen ? "✕" : "☰";
+      burgerBtn.innerHTML = isOpen ? closeIconSvg : burgerIconSvg;
       burgerBtn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
     });
 
