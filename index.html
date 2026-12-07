@@ -748,60 +748,43 @@
       color: var(--ink-muted);
     }
 
-    /* Collage Galerie: Querformat-Fotos oben im 3er-Raster, darunter Hochformat- & ergänzende Collage */
-    .collage-group {
-      margin-bottom: 2rem;
+    /* Getrennte Swipe-Tracks für Hochformat (oben) und Querformat (darunter) */
+    .gallery-swipe-block {
+      margin-bottom: 2.4rem;
     }
 
-    .collage-group:last-of-type {
+    .gallery-swipe-block:last-of-type {
       margin-bottom: 0;
     }
 
-    .collage-group-label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 0.85rem;
-    }
-
-    .landscape-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
-      align-items: start;
-    }
-
-    .landscape-photo {
+    .portrait-slide {
+      flex: 0 0 calc(33.333% - 0.77rem);
+      scroll-snap-align: start;
       padding: 0;
       overflow: hidden;
       background: var(--surface);
     }
 
-    .landscape-photo img {
+    .portrait-slide img {
       width: 100%;
       height: auto;
       object-fit: initial;
+      pointer-events: none;
     }
 
-    .portrait-collage {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
-      align-items: start;
-    }
-
-    .portrait-photo {
+    .landscape-slide {
+      flex: 0 0 calc(50% - 0.58rem);
+      scroll-snap-align: start;
       padding: 0;
       overflow: hidden;
       background: var(--surface);
     }
 
-    .portrait-photo img {
+    .landscape-slide img {
       width: 100%;
       height: auto;
       object-fit: initial;
+      pointer-events: none;
     }
 
     .swipe-footer {
@@ -1221,14 +1204,17 @@
 
       .cards-3,
       .cards-2,
-      .footer-grid,
-      .landscape-row,
-      .portrait-collage {
+      .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      .feedback-slide {
+      .feedback-slide,
+      .landscape-slide {
         flex: 0 0 100%;
+      }
+
+      .portrait-slide {
+        flex: 0 0 calc(50% - 0.58rem);
       }
 
       .nav-actions {
@@ -1346,6 +1332,10 @@
 
       .card {
         padding: 1.25rem;
+      }
+
+      .portrait-slide {
+        flex: 0 0 82%;
       }
 
       .press-photo img {
@@ -1704,53 +1694,75 @@
           </p>
         </div>
 
-        <h3 class="subblock-title reveal">Fotocollage</h3>
-
-        <!-- 1. Querformat-Fotos im 3er-Raster (2 volle Reihen, keine herausragende Einzelkachel) -->
-        <div class="collage-group reveal">
-          <div class="collage-group-label">Bewegung in der Gruppe (Querformat)</div>
-          <div class="landscape-row">
-            <article class="card landscape-photo">
-              <img src="gruppe1.jpeg" alt="Tanzgruppe im Hof bei gemeinsamer Bewegung" />
-            </article>
-
-            <article class="card landscape-photo">
-              <img src="gruppe2.jpeg" alt="Tanzgruppe in gemeinsamer Choreografie" />
-            </article>
-
-            <article class="card landscape-photo">
-              <img src="gruppe3.jpeg" alt="Tanzgruppe im Bewegungsfluss mit Publikum" />
-            </article>
-
-            <article class="card landscape-photo">
-              <img src="gruppe4.jpeg" alt="Tanzgruppe im offenen Austausch" />
-            </article>
-
-            <article class="card landscape-photo">
-              <img src="gruppe5.jpeg" alt="Tanzmoment in der Runde" />
-            </article>
-
-            <article class="card landscape-photo">
-              <img src="gruppe7.jpeg" alt="Ausdrucksstarker Moment im Raum" />
-            </article>
+        <!-- 1. NUR HOCHFORMAT-FOTOS NEBENEINANDER SWIPEN -->
+        <div class="gallery-swipe-block">
+          <div class="carousel-head reveal">
+            <h3 class="subblock-title">Hochformat-Momente</h3>
+            <div class="carousel-controls">
+              <button type="button" class="swipe-btn" id="portraitPrev" aria-label="Vorheriges Hochformat-Foto">←</button>
+              <button type="button" class="swipe-btn" id="portraitNext" aria-label="Nächstes Hochformat-Foto">→</button>
+            </div>
           </div>
-        </div>
 
-        <!-- 2. Hochformat- und Porträt-Collage darunter ohne Lücken -->
-        <div class="collage-group reveal">
-          <div class="collage-group-label">Porträts & Begegnungen</div>
-          <div class="portrait-collage">
-            <article class="card portrait-photo">
+          <div class="swipe-track reveal" id="portraitTrack" role="region" aria-label="Hochformat-Fotos zum Wischen" tabindex="0">
+            <article class="card portrait-slide">
               <img src="perla1.jpeg" alt="Perla im persönlichen Kontakt mit Teilnehmenden" />
             </article>
 
-            <article class="card portrait-photo">
+            <article class="card portrait-slide">
               <img src="perla2.jpeg" alt="Perla in ausdrucksstarker Bewegung" />
             </article>
 
-            <article class="card portrait-photo">
+            <article class="card portrait-slide">
+              <img src="gruppe1.jpeg" alt="Ensemble im Bewegungsfluss (Hochformat)" />
+            </article>
+          </div>
+
+          <div class="swipe-footer reveal">
+            <div class="swipe-dots" id="portraitDots" aria-label="Hochformat-Foto auswählen"></div>
+            <span class="swipe-hint">Hochformat-Fotos wischen oder Pfeile nutzen</span>
+          </div>
+        </div>
+
+        <!-- 2. NUR QUERFORMAT-FOTOS DARUNTER SEPARAT SWIPEN -->
+        <div class="gallery-swipe-block">
+          <div class="carousel-head reveal">
+            <h3 class="subblock-title">Querformat-Aufnahmen</h3>
+            <div class="carousel-controls">
+              <button type="button" class="swipe-btn" id="landscapePrev" aria-label="Vorheriges Querformat-Foto">←</button>
+              <button type="button" class="swipe-btn" id="landscapeNext" aria-label="Nächstes Querformat-Foto">→</button>
+            </div>
+          </div>
+
+          <div class="swipe-track reveal" id="landscapeTrack" role="region" aria-label="Querformat-Fotos zum Wischen" tabindex="0">
+            <article class="card landscape-slide">
+              <img src="gruppe2.jpeg" alt="Tanzgruppe im Hof bei gemeinsamer Bewegung" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="gruppe3.jpeg" alt="Tanzgruppe in gemeinsamer Choreografie" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="gruppe4.jpeg" alt="Tanzgruppe im offenen Austausch" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="gruppe5.jpeg" alt="Tanzmoment in der Runde" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="gruppe7.jpeg" alt="Ausdrucksstarker Moment im Raum" />
+            </article>
+
+            <article class="card landscape-slide">
               <img src="kollegin1.jpeg" alt="Ensemble- und Team-Moment bei TanzMomente e.V." />
             </article>
+          </div>
+
+          <div class="swipe-footer reveal">
+            <div class="swipe-dots" id="landscapeDots" aria-label="Querformat-Foto auswählen"></div>
+            <span class="swipe-hint">Querformat-Fotos wischen oder Pfeile nutzen</span>
           </div>
         </div>
 
@@ -2137,6 +2149,24 @@
       nextId: "feedbackNext",
       dotsId: "feedbackDots",
       itemLabel: "Rückmeldung"
+    });
+
+    initSwipeCarousel({
+      trackId: "portraitTrack",
+      slideSelector: ".portrait-slide",
+      prevId: "portraitPrev",
+      nextId: "portraitNext",
+      dotsId: "portraitDots",
+      itemLabel: "Hochformat-Foto"
+    });
+
+    initSwipeCarousel({
+      trackId: "landscapeTrack",
+      slideSelector: ".landscape-slide",
+      prevId: "landscapePrev",
+      nextId: "landscapeNext",
+      dotsId: "landscapeDots",
+      itemLabel: "Querformat-Foto"
     });
 
     const observer = new IntersectionObserver(
