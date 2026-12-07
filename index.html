@@ -423,6 +423,14 @@
       align-items: center;
     }
 
+    .hero-content {
+      display: block;
+    }
+
+    .hero-intro-group {
+      display: block;
+    }
+
     .hero h1 {
       margin-top: 0.85rem;
     }
@@ -1140,7 +1148,36 @@
         width: min(var(--container), calc(100% - 1.25rem));
       }
 
-      .hero-grid,
+      .hero-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-intro-group {
+        order: 1;
+      }
+
+      .hero-visual {
+        order: 2;
+        width: 100%;
+      }
+
+      .hero-cta {
+        order: 3;
+        margin-top: 0.15rem;
+      }
+
+      .hero-highlights {
+        order: 4;
+      }
+
       .cards-3,
       .cards-2,
       .footer-grid {
@@ -1241,7 +1278,7 @@
 
       .hero-cta {
         gap: 0.55rem;
-        margin-bottom: 1.35rem;
+        margin-bottom: 0.25rem;
       }
 
       .hero-cta .btn {
@@ -1341,14 +1378,16 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="reveal">
-          <span class="eyebrow">TanzMomente e.V. · Flensburg</span>
-          <h1>Bewegung, die verbindet — <em>improvisierter Tanz</em> für alle Generationen.</h1>
-          <p class="lead">
-            <strong>TanzMomente e.V.</strong> fördert Kunst und Kultur sowie die Altenhilfe in Flensburg und Umgebung:
-            mit einfühlsamen Tanzperformances, Tanztheater und künstlerischen Mitmach-Angeboten in Senioren-,
-            Pflege- und sozialen Einrichtungen.
-          </p>
+        <div class="hero-content reveal">
+          <div class="hero-intro-group">
+            <span class="eyebrow">TanzMomente e.V. · Flensburg</span>
+            <h1>Bewegung, die verbindet — <em>improvisierter Tanz</em> für alle Generationen.</h1>
+            <p class="lead">
+              <strong>TanzMomente e.V.</strong> fördert Kunst und Kultur sowie die Altenhilfe in Flensburg und Umgebung:
+              mit einfühlsamen Tanzperformances, Tanztheater und künstlerischen Mitmach-Angeboten in Senioren-,
+              Pflege- und sozialen Einrichtungen.
+            </p>
+          </div>
           <div class="hero-cta">
             <a href="#kontakt" class="btn btn-primary">Einrichtung oder Projekt anfragen</a>
             <a href="#angebote" class="btn btn-secondary">Angebote entdecken</a>
