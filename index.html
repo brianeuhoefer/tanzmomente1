@@ -748,19 +748,60 @@
       color: var(--ink-muted);
     }
 
-    .photo-slide {
-      flex: 0 0 calc(50% - 0.58rem);
-      scroll-snap-align: start;
-      padding: 0;
-      background: var(--surface);
-      overflow: hidden;
+    /* Collage Galerie: große horizontale Fotos direkt hintereinander, darunter kleinere vertikale Fotos */
+    .collage-group {
+      margin-bottom: 2rem;
     }
 
-    .photo-slide img {
+    .collage-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .collage-group-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .landscape-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .landscape-photo {
+      padding: 0;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .landscape-photo img {
       width: 100%;
       height: auto;
       object-fit: initial;
-      pointer-events: none;
+    }
+
+    .portrait-collage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .portrait-photo {
+      padding: 0;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .portrait-photo img {
+      width: 100%;
+      height: auto;
+      object-fit: initial;
     }
 
     .swipe-footer {
@@ -1180,12 +1221,13 @@
 
       .cards-3,
       .cards-2,
-      .footer-grid {
+      .footer-grid,
+      .landscape-row,
+      .portrait-collage {
         grid-template-columns: 1fr;
       }
 
-      .feedback-slide,
-      .photo-slide {
+      .feedback-slide {
         flex: 0 0 100%;
       }
 
@@ -1662,55 +1704,54 @@
           </p>
         </div>
 
-        <div class="carousel-head reveal">
-          <h3 class="subblock-title">Fotogalerie</h3>
-          <div class="carousel-controls">
-            <button type="button" class="swipe-btn" id="galleryPrev" aria-label="Vorheriges Foto">←</button>
-            <button type="button" class="swipe-btn" id="galleryNext" aria-label="Nächstes Foto">→</button>
+        <h3 class="subblock-title reveal">Fotocollage</h3>
+
+        <!-- 1. Große horizontale (Querformat-)Fotos direkt hintereinander -->
+        <div class="collage-group reveal">
+          <div class="collage-group-label">Große Aufnahmen im Querformat</div>
+          <div class="landscape-row">
+            <article class="card landscape-photo">
+              <img src="gruppe1.jpeg" alt="Tanzgruppe im Hof bei gemeinsamer Bewegung" />
+            </article>
+
+            <article class="card landscape-photo">
+              <img src="gruppe4.jpeg" alt="Tanzgruppe im Bewegungsfluss" />
+            </article>
           </div>
         </div>
 
-        <div class="swipe-track reveal" id="galleryTrack" role="region" aria-label="Fotogalerie zum Wischen" tabindex="0">
-          <article class="card photo-slide">
-            <img src="gruppe1.jpeg" alt="Tanzgruppe 1" />
-          </article>
+        <!-- 2. Kleinere vertikale (Hochformat-)Fotos darunter als Collage -->
+        <div class="collage-group reveal">
+          <div class="collage-group-label">Weitere Momente im Hochformat</div>
+          <div class="portrait-collage">
+            <article class="card portrait-photo">
+              <img src="gruppe2.jpeg" alt="Tanzgruppe 2" />
+            </article>
 
-          <article class="card photo-slide">
-            <img src="gruppe2.jpeg" alt="Tanzgruppe 2" />
-          </article>
+            <article class="card portrait-photo">
+              <img src="gruppe3.jpeg" alt="Tanzgruppe 3" />
+            </article>
 
-          <article class="card photo-slide">
-            <img src="gruppe3.jpeg" alt="Tanzgruppe 3" />
-          </article>
+            <article class="card portrait-photo">
+              <img src="gruppe5.jpeg" alt="Tanzgruppe 5" />
+            </article>
 
-          <article class="card photo-slide">
-            <img src="gruppe4.jpeg" alt="Tanzgruppe 4" />
-          </article>
+            <article class="card portrait-photo">
+              <img src="gruppe7.jpeg" alt="Tanzgruppe 7" />
+            </article>
 
-          <article class="card photo-slide">
-            <img src="gruppe5.jpeg" alt="Tanzgruppe 5" />
-          </article>
+            <article class="card portrait-photo">
+              <img src="perla1.jpeg" alt="Perla" />
+            </article>
 
-          <article class="card photo-slide">
-            <img src="gruppe7.jpeg" alt="Tanzgruppe 7" />
-          </article>
+            <article class="card portrait-photo">
+              <img src="perla2.jpeg" alt="Perla" />
+            </article>
 
-          <article class="card photo-slide">
-            <img src="perla1.jpeg" alt="Perla" />
-          </article>
-
-          <article class="card photo-slide">
-            <img src="perla2.jpeg" alt="Perla" />
-          </article>
-
-          <article class="card photo-slide">
-            <img src="kollegin1.jpeg" alt="TanzMomente e.V." />
-          </article>
-        </div>
-
-        <div class="swipe-footer reveal">
-          <div class="swipe-dots" id="galleryDots" aria-label="Foto auswählen"></div>
-          <span class="swipe-hint">Fotos wischen, ziehen oder Pfeile nutzen</span>
+            <article class="card portrait-photo">
+              <img src="kollegin1.jpeg" alt="TanzMomente e.V." />
+            </article>
+          </div>
         </div>
 
         <p class="photo-credit reveal">Fotos: In-Hoo Choi</p>
@@ -2006,6 +2047,7 @@
     /* Reusable Swipe Carousel Helper */
     function initSwipeCarousel({ trackId, slideSelector, prevId, nextId, dotsId, itemLabel }) {
       const track = document.getElementById(trackId);
+      if (!track) return;
       const slides = Array.from(track.querySelectorAll(slideSelector));
       const prevBtn = document.getElementById(prevId);
       const nextBtn = document.getElementById(nextId);
@@ -2095,15 +2137,6 @@
       nextId: "feedbackNext",
       dotsId: "feedbackDots",
       itemLabel: "Rückmeldung"
-    });
-
-    initSwipeCarousel({
-      trackId: "galleryTrack",
-      slideSelector: ".photo-slide",
-      prevId: "galleryPrev",
-      nextId: "galleryNext",
-      dotsId: "galleryDots",
-      itemLabel: "Foto"
     });
 
     const observer = new IntersectionObserver(
