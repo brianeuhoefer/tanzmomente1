@@ -1697,14 +1697,13 @@
         <!-- 1. NUR HOCHFORMAT-FOTOS NEBENEINANDER SWIPEN -->
         <div class="gallery-swipe-block">
           <div class="carousel-head reveal">
-            <h3 class="subblock-title">Hochformat-Momente</h3>
             <div class="carousel-controls">
-              <button type="button" class="swipe-btn" id="portraitPrev" aria-label="Vorheriges Hochformat-Foto">←</button>
-              <button type="button" class="swipe-btn" id="portraitNext" aria-label="Nächstes Hochformat-Foto">→</button>
+              <button type="button" class="swipe-btn" id="portraitPrev" aria-label="Vorheriges Foto">←</button>
+              <button type="button" class="swipe-btn" id="portraitNext" aria-label="Nächstes Foto">→</button>
             </div>
           </div>
 
-          <div class="swipe-track reveal" id="portraitTrack" role="region" aria-label="Hochformat-Fotos zum Wischen" tabindex="0">
+          <div class="swipe-track reveal" id="portraitTrack" role="region" aria-label="Fotos zum Wischen" tabindex="0">
             <article class="card portrait-slide">
               <img src="perla1.jpeg" alt="Perla im persönlichen Kontakt mit Teilnehmenden" />
             </article>
@@ -1714,27 +1713,26 @@
             </article>
 
             <article class="card portrait-slide">
-              <img src="gruppe4.jpeg" alt="Ensemble mit Tüchern in der Sporthalle (Hochformat)" />
+              <img src="gruppe4.jpeg" alt="Ensemble mit Tüchern in der Sporthalle" />
             </article>
           </div>
 
           <div class="swipe-footer reveal">
-            <div class="swipe-dots" id="portraitDots" aria-label="Hochformat-Foto auswählen"></div>
-            <span class="swipe-hint">Hochformat-Fotos wischen oder Pfeile nutzen</span>
+            <div class="swipe-dots" id="portraitDots" aria-label="Foto auswählen"></div>
+            <span class="swipe-hint">Wischen, ziehen oder Pfeile nutzen</span>
           </div>
         </div>
 
         <!-- 2. NUR QUERFORMAT-FOTOS DARUNTER SEPARAT SWIPEN -->
         <div class="gallery-swipe-block">
           <div class="carousel-head reveal">
-            <h3 class="subblock-title">Querformat-Aufnahmen</h3>
             <div class="carousel-controls">
-              <button type="button" class="swipe-btn" id="landscapePrev" aria-label="Vorheriges Querformat-Foto">←</button>
-              <button type="button" class="swipe-btn" id="landscapeNext" aria-label="Nächstes Querformat-Foto">→</button>
+              <button type="button" class="swipe-btn" id="landscapePrev" aria-label="Vorheriges Foto">←</button>
+              <button type="button" class="swipe-btn" id="landscapeNext" aria-label="Nächstes Foto">→</button>
             </div>
           </div>
 
-          <div class="swipe-track reveal" id="landscapeTrack" role="region" aria-label="Querformat-Fotos zum Wischen" tabindex="0">
+          <div class="swipe-track reveal" id="landscapeTrack" role="region" aria-label="Fotos zum Wischen" tabindex="0">
             <article class="card landscape-slide">
               <img src="gruppe1.jpeg" alt="Tanzgruppe im Hof bei gemeinsamer Bewegung" />
             </article>
@@ -1761,8 +1759,8 @@
           </div>
 
           <div class="swipe-footer reveal">
-            <div class="swipe-dots" id="landscapeDots" aria-label="Querformat-Foto auswählen"></div>
-            <span class="swipe-hint">Querformat-Fotos wischen oder Pfeile nutzen</span>
+            <div class="swipe-dots" id="landscapeDots" aria-label="Foto auswählen"></div>
+            <span class="swipe-hint">Wischen, ziehen oder Pfeile nutzen</span>
           </div>
         </div>
 
@@ -2157,7 +2155,7 @@
       prevId: "portraitPrev",
       nextId: "portraitNext",
       dotsId: "portraitDots",
-      itemLabel: "Hochformat-Foto"
+      itemLabel: "Foto"
     });
 
     initSwipeCarousel({
@@ -2166,7 +2164,7 @@
       prevId: "landscapePrev",
       nextId: "landscapeNext",
       dotsId: "landscapeDots",
-      itemLabel: "Querformat-Foto"
+      itemLabel: "Foto"
     });
 
     const observer = new IntersectionObserver(
