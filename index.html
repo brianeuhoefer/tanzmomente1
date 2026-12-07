@@ -546,8 +546,8 @@
       font-size: 1.05rem;
     }
 
-    /* Swipeable Feedback Carousel */
-    .feedback-head {
+    /* Swipeable Carousels */
+    .carousel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -556,11 +556,11 @@
       margin-bottom: 1rem;
     }
 
-    .feedback-head .subblock-title {
+    .carousel-head .subblock-title {
       margin-bottom: 0;
     }
 
-    .feedback-controls {
+    .carousel-controls {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -631,6 +631,21 @@
       color: var(--ink-muted);
     }
 
+    .photo-slide {
+      flex: 0 0 calc(33.333% - 0.77rem);
+      scroll-snap-align: start;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .photo-slide img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center 20%;
+      pointer-events: none;
+    }
+
     .swipe-footer {
       display: flex;
       align-items: center;
@@ -643,6 +658,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .swipe-dot {
@@ -698,20 +714,8 @@
       color: var(--primary);
     }
 
-    .photo-card {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      object-position: center 20%;
-    }
-
     .photo-credit {
-      margin-top: 1.25rem;
+      margin-top: 1.1rem;
       font-size: 0.86rem;
       color: var(--ink-muted);
     }
@@ -1013,7 +1017,8 @@
         grid-template-columns: 1fr;
       }
 
-      .feedback-slide {
+      .feedback-slide,
+      .photo-slide {
         flex: 0 0 100%;
       }
 
@@ -1134,8 +1139,8 @@
         padding: 1.25rem;
       }
 
-      .photo-card img {
-        height: 200px;
+      .photo-slide img {
+        height: 230px;
       }
 
       .press-photo img {
@@ -1374,9 +1379,9 @@
 
         <!-- Swipeable Feedbacks -->
         <div class="ref-block">
-          <div class="feedback-head reveal">
+          <div class="carousel-head reveal">
             <h3 class="subblock-title">Rückmeldungen</h3>
-            <div class="feedback-controls">
+            <div class="carousel-controls">
               <button type="button" class="swipe-btn" id="feedbackPrev" aria-label="Vorherige Rückmeldung">←</button>
               <button type="button" class="swipe-btn" id="feedbackNext" aria-label="Nächste Rückmeldung">→</button>
             </div>
@@ -1480,44 +1485,55 @@
           </p>
         </div>
 
-        <div class="cards-3" style="margin-bottom: 2rem;">
-          <article class="card photo-card reveal">
+        <div class="carousel-head reveal">
+          <h3 class="subblock-title">Fotogalerie</h3>
+          <div class="carousel-controls">
+            <button type="button" class="swipe-btn" id="galleryPrev" aria-label="Vorheriges Foto">←</button>
+            <button type="button" class="swipe-btn" id="galleryNext" aria-label="Nächstes Foto">→</button>
+          </div>
+        </div>
+
+        <div class="swipe-track reveal" id="galleryTrack" role="region" aria-label="Fotogalerie zum Wischen" tabindex="0">
+          <article class="card photo-slide">
             <img src="gruppe1.jpeg" alt="Tanzgruppe 1" />
           </article>
 
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="gruppe2.jpeg" alt="Tanzgruppe 2" />
           </article>
 
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="gruppe3.jpeg" alt="Tanzgruppe 3" />
           </article>
 
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="gruppe4.jpeg" alt="Tanzgruppe 4" />
           </article>
 
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="gruppe5.jpeg" alt="Tanzgruppe 5" />
           </article>
 
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="gruppe7.jpeg" alt="Tanzgruppe 7" />
           </article>
-        </div>
 
-        <div class="cards-3">
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="perla1.jpeg" alt="Perla" />
           </article>
 
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="perla2.jpeg" alt="Perla" />
           </article>
 
-          <article class="card photo-card reveal">
+          <article class="card photo-slide">
             <img src="kollegin1.jpeg" alt="TanzMomente e.V." />
           </article>
+        </div>
+
+        <div class="swipe-footer reveal">
+          <div class="swipe-dots" id="galleryDots" aria-label="Foto auswählen"></div>
+          <span class="swipe-hint">Fotos wischen, ziehen oder Pfeile nutzen</span>
         </div>
 
         <p class="photo-credit reveal">Fotos: In-Hoo Choi</p>
@@ -1766,93 +1782,108 @@
       });
     });
 
-    /* Feedback Swipe Slider */
-    const feedbackTrack = document.getElementById("feedbackTrack");
-    const feedbackSlides = Array.from(feedbackTrack.querySelectorAll(".feedback-slide"));
-    const feedbackPrev = document.getElementById("feedbackPrev");
-    const feedbackNext = document.getElementById("feedbackNext");
-    const feedbackDotsContainer = document.getElementById("feedbackDots");
-    let activeFeedbackIndex = 0;
+    /* Reusable Swipe Carousel Helper */
+    function initSwipeCarousel({ trackId, slideSelector, prevId, nextId, dotsId, itemLabel }) {
+      const track = document.getElementById(trackId);
+      const slides = Array.from(track.querySelectorAll(slideSelector));
+      const prevBtn = document.getElementById(prevId);
+      const nextBtn = document.getElementById(nextId);
+      const dotsContainer = document.getElementById(dotsId);
+      let activeIndex = 0;
 
-    feedbackSlides.forEach((_, index) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "swipe-dot" + (index === 0 ? " active" : "");
-      dot.setAttribute("aria-label", `Rückmeldung ${index + 1} anzeigen`);
-      dot.addEventListener("click", () => goToFeedbackSlide(index));
-      feedbackDotsContainer.appendChild(dot);
-    });
-
-    const feedbackDots = Array.from(feedbackDotsContainer.querySelectorAll(".swipe-dot"));
-
-    function updateFeedbackDots(index) {
-      activeFeedbackIndex = index;
-      feedbackDots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
-      });
-    }
-
-    function goToFeedbackSlide(index) {
-      const clamped = Math.max(0, Math.min(feedbackSlides.length - 1, index));
-      const targetSlide = feedbackSlides[clamped];
-      feedbackTrack.scrollTo({
-        left: targetSlide.offsetLeft - feedbackTrack.offsetLeft,
-        behavior: "smooth"
-      });
-      updateFeedbackDots(clamped);
-    }
-
-    feedbackPrev.addEventListener("click", () => {
-      goToFeedbackSlide(activeFeedbackIndex - 1);
-    });
-
-    feedbackNext.addEventListener("click", () => {
-      goToFeedbackSlide(activeFeedbackIndex + 1);
-    });
-
-    feedbackTrack.addEventListener("scroll", () => {
-      const currentScroll = feedbackTrack.scrollLeft;
-      let closestIndex = 0;
-      let smallestDiff = Infinity;
-
-      feedbackSlides.forEach((slide, index) => {
-        const diff = Math.abs(slide.offsetLeft - feedbackTrack.offsetLeft - currentScroll);
-        if (diff < smallestDiff) {
-          smallestDiff = diff;
-          closestIndex = index;
-        }
+      slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "swipe-dot" + (index === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `${itemLabel} ${index + 1} anzeigen`);
+        dot.addEventListener("click", () => goToSlide(index));
+        dotsContainer.appendChild(dot);
       });
 
-      updateFeedbackDots(closestIndex);
-    }, { passive: true });
+      const dots = Array.from(dotsContainer.querySelectorAll(".swipe-dot"));
 
-    let isPointerDown = false;
-    let startX = 0;
-    let startScrollLeft = 0;
+      function updateDots(index) {
+        activeIndex = index;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === index);
+        });
+      }
 
-    feedbackTrack.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse") return;
-      isPointerDown = true;
-      feedbackTrack.classList.add("dragging");
-      startX = e.pageX - feedbackTrack.offsetLeft;
-      startScrollLeft = feedbackTrack.scrollLeft;
-    });
+      function goToSlide(index) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        const targetSlide = slides[clamped];
+        track.scrollTo({
+          left: targetSlide.offsetLeft - track.offsetLeft,
+          behavior: "smooth"
+        });
+        updateDots(clamped);
+      }
 
-    feedbackTrack.addEventListener("pointermove", (e) => {
-      if (!isPointerDown || e.pointerType !== "mouse") return;
-      e.preventDefault();
-      const x = e.pageX - feedbackTrack.offsetLeft;
-      const walk = (x - startX) * 1.15;
-      feedbackTrack.scrollLeft = startScrollLeft - walk;
-    });
+      prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
+      nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
 
-    function stopDragging() {
-      isPointerDown = false;
-      feedbackTrack.classList.remove("dragging");
+      track.addEventListener("scroll", () => {
+        const currentScroll = track.scrollLeft;
+        let closestIndex = 0;
+        let smallestDiff = Infinity;
+
+        slides.forEach((slide, index) => {
+          const diff = Math.abs(slide.offsetLeft - track.offsetLeft - currentScroll);
+          if (diff < smallestDiff) {
+            smallestDiff = diff;
+            closestIndex = index;
+          }
+        });
+
+        updateDots(closestIndex);
+      }, { passive: true });
+
+      let isPointerDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+
+      track.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse") return;
+        isPointerDown = true;
+        track.classList.add("dragging");
+        startX = e.pageX - track.offsetLeft;
+        startScrollLeft = track.scrollLeft;
+      });
+
+      track.addEventListener("pointermove", (e) => {
+        if (!isPointerDown || e.pointerType !== "mouse") return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.15;
+        track.scrollLeft = startScrollLeft - walk;
+      });
+
+      function stopDragging() {
+        isPointerDown = false;
+        track.classList.remove("dragging");
+      }
+
+      track.addEventListener("pointerup", stopDragging);
+      track.addEventListener("pointerleave", stopDragging);
     }
 
-    feedbackTrack.addEventListener("pointerup", stopDragging);
-    feedbackTrack.addEventListener("pointerleave", stopDragging);
+    initSwipeCarousel({
+      trackId: "feedbackTrack",
+      slideSelector: ".feedback-slide",
+      prevId: "feedbackPrev",
+      nextId: "feedbackNext",
+      dotsId: "feedbackDots",
+      itemLabel: "Rückmeldung"
+    });
+
+    initSwipeCarousel({
+      trackId: "galleryTrack",
+      slideSelector: ".photo-slide",
+      prevId: "galleryPrev",
+      nextId: "galleryNext",
+      dotsId: "galleryDots",
+      itemLabel: "Foto"
+    });
 
     const observer = new IntersectionObserver(
       (entries) => {
