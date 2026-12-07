@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur & Altenhilfe in Flensburg</title>
+  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur &amp; Altenhilfe in Flensburg</title>
   <meta
     name="description"
     content="TanzMomente e.V. aus Flensburg verbindet improvisierten Tanz, Tanztheater und künstlerische Mitmach-Angebote mit Altenhilfe und kultureller Teilhabe in Seniorenheimen, Pflegeeinrichtungen und sozialen Orten."
@@ -511,6 +511,7 @@
     }
 
     .video-frame {
+      width: 100%;
       border-radius: var(--radius-md);
       overflow: hidden;
       background: #121815;
@@ -520,8 +521,9 @@
 
     .video-frame video {
       width: 100%;
-      max-height: 270px;
-      object-fit: contain;
+      height: clamp(240px, 34vw, 340px);
+      object-fit: cover;
+      object-position: center 22%;
       display: block;
     }
 
@@ -1330,6 +1332,10 @@
         border-radius: 20px;
       }
 
+      .video-frame video {
+        height: 250px;
+      }
+
       .card {
         padding: 1.25rem;
       }
@@ -1351,7 +1357,7 @@
         <img src="logo.jpeg" alt="TanzMomente e.V. Logo" class="brand-logo" />
         <div class="brand-text">
           <strong>TanzMomente e.V.</strong>
-          <span>Flensburg · Kunst, Kultur & Altenhilfe</span>
+          <span>Flensburg · Kunst, Kultur &amp; Altenhilfe</span>
         </div>
       </a>
 
@@ -1373,7 +1379,7 @@
         <ul id="navMenu">
           <li><a href="#mission">Mission</a></li>
           <li><a href="#angebote">Angebote</a></li>
-          <li><a href="#referenzen">Referenzen & Presse</a></li>
+          <li><a href="#referenzen">Referenzen &amp; Presse</a></li>
           <li><a href="#einblicke">Einblicke</a></li>
           <li><a href="#mitmachen">Mitmachen</a></li>
           <li><a href="#faq">Fragen</a></li>
@@ -1402,7 +1408,7 @@
             alt="TanzMomente Flensburg — Linienzeichnung einer Tänzerin mit Schriftzug"
             class="logo-hero-img"
           />
-          <p class="logo-caption">TanzMomente Flensburg — Kunst, Kultur & Begegnung im Fluss</p>
+          <p class="logo-caption">TanzMomente Flensburg — Kunst, Kultur &amp; Begegnung im Fluss</p>
         </div>
       </div>
     </div>
@@ -1427,11 +1433,11 @@
           <div class="hero-highlights">
             <div class="stat">
               <strong>§ 52 AO</strong>
-              <span>Kunst & Kultur sowie Altenhilfe</span>
+              <span>Kunst &amp; Kultur sowie Altenhilfe</span>
             </div>
             <div class="stat">
               <strong>Generationen</strong>
-              <span>Inklusiver & nahbarer Austausch</span>
+              <span>Inklusiver &amp; nahbarer Austausch</span>
             </div>
             <div class="stat">
               <strong>Flensburg</strong>
@@ -1459,7 +1465,7 @@
             <div class="pill-row">
               <span class="pill">Improvisierter Tanz</span>
               <span class="pill">Tanztheater</span>
-              <span class="pill">Senioren- & Pflegeheime</span>
+              <span class="pill">Senioren- &amp; Pflegeheime</span>
               <span class="pill">Kulturelle Teilhabe</span>
             </div>
           </div>
@@ -1482,7 +1488,7 @@
         <div class="cards-3">
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">01</div>
-            <h3>Improvisation & Tanztheater</h3>
+            <h3>Improvisation &amp; Tanztheater</h3>
             <p>
               Authentische, ausdrucksstarke Performances und szenische Momente, die Emotionen wecken, Erinnerungen
               ansprechen und kulturelle Vielfalt erlebbar machen.
@@ -1491,7 +1497,7 @@
 
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">02</div>
-            <h3>Wärme & Würde in der Altenhilfe</h3>
+            <h3>Wärme &amp; Würde in der Altenhilfe</h3>
             <p>
               Sanfte, ressourcenorientierte Bewegungs- und Sinnesangebote, die Freude, Selbstwirksamkeit und
               gemeinschaftliche Momente im Alltag von Pflege- und Senioreneinrichtungen stärken.
@@ -1515,7 +1521,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Unsere Formate</span>
-          <h2>Passende Angebote für Einrichtungen & Partner</h2>
+          <h2>Passende Angebote für Einrichtungen &amp; Partner</h2>
           <p class="lead">
             Wähle eine Kategorie aus, um zu sehen, wie unsere Formate in der Praxis gestaltet sind.
           </p>
@@ -1523,14 +1529,14 @@
 
         <div class="filters" role="tablist" aria-label="Angebote filtern">
           <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Alle Formate</button>
-          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren & Pflege</button>
-          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen & Soziales</button>
-          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst & Begegnung</button>
+          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren &amp; Pflege</button>
+          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen &amp; Soziales</button>
+          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst &amp; Begegnung</button>
         </div>
 
         <div class="cards-3" id="offersGrid">
           <article class="card reveal" data-category="altenhilfe">
-            <span class="tag">Senioren & Pflege</span>
+            <span class="tag">Senioren &amp; Pflege</span>
             <h3>Bewegte Momente im Alltag</h3>
             <p>
               Sanfte, niedrigschwellige Tanz- und Musikimpulse für Seniorinnen und Senioren — auch im Sitzen oder
@@ -1539,7 +1545,7 @@
           </article>
 
           <article class="card reveal" data-category="kultur">
-            <span class="tag">Kunst & Begegnung</span>
+            <span class="tag">Kunst &amp; Begegnung</span>
             <h3>Improvisierte Tanzperformances</h3>
             <p>
               Kurzperformances und Tanztheater-Szenen, die direkt auf den Raum und das Publikum reagieren und
@@ -1548,7 +1554,7 @@
           </article>
 
           <article class="card reveal" data-category="bildung">
-            <span class="tag">Schulen & Soziales</span>
+            <span class="tag">Schulen &amp; Soziales</span>
             <h3>Generationen-Workshops</h3>
             <p>
               Gemeinsame kreative Sessions mit Schülerinnen, Schülern und sozialen Gruppen, in denen durch
@@ -1563,8 +1569,8 @@
     <section id="referenzen">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Erfahrungen & Echo</span>
-          <h2>Bisherige Auftritte, Rückmeldungen & Presse</h2>
+          <span class="eyebrow">Erfahrungen &amp; Echo</span>
+          <h2>Bisherige Auftritte, Rückmeldungen &amp; Presse</h2>
           <p class="lead">
             Einblicke in bisherige Begegnungen und Auftritte, Stimmen aus der Praxis sowie Berichte aus der Region.
           </p>
@@ -1572,9 +1578,9 @@
 
         <!-- Bisherige Einrichtungen & Auftrittsorte -->
         <div class="ref-block">
-          <h3 class="subblock-title reveal">Einrichtungen & Auftrittsorte</h3>
+          <h3 class="subblock-title reveal">Einrichtungen &amp; Auftrittsorte</h3>
           <div class="card reveal" style="max-width: 820px;">
-            <div class="venue-meta">Bisherige Gäste & Auftritte · Flensburg & Umgebung</div>
+            <div class="venue-meta">Bisherige Gäste &amp; Auftritte · Flensburg &amp; Umgebung</div>
             <ul class="venue-list">
               <li>AWO Servicehaus Fruerlund</li>
               <li>AWO Servicehaus Sandberg</li>
@@ -1644,7 +1650,7 @@
 
         <!-- Zeitungsausschnitte aus Artikeln -->
         <div class="ref-block">
-          <h3 class="subblock-title reveal">Zeitungsausschnitte & Artikel</h3>
+          <h3 class="subblock-title reveal">Zeitungsausschnitte &amp; Artikel</h3>
           <div class="cards-2">
             <article class="card reveal">
               <div class="press-photo">
@@ -1688,7 +1694,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Impressionen</span>
-          <h2>Momente aus Gruppen & Begegnungen</h2>
+          <h2>Momente aus Gruppen &amp; Begegnungen</h2>
           <p class="lead">
             Eindrücke aus gemeinsamen Bewegungsrunden und aus TanzMomente e.V. in Flensburg.
           </p>
@@ -1773,7 +1779,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Gemeinsam gestalten</span>
-          <h2>Mitmachen, Kooperieren & Fördern</h2>
+          <h2>Mitmachen, Kooperieren &amp; Fördern</h2>
           <p class="lead">
             TanzMomente e.V. verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne der
             Abgabenordnung (Kunst und Kultur sowie Altenhilfe).
@@ -1804,7 +1810,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Häufige Fragen</span>
-          <h2>Kurz & klar beantwortet</h2>
+          <h2>Kurz &amp; klar beantwortet</h2>
         </div>
 
         <div class="faq-list reveal">
@@ -1866,7 +1872,7 @@
                 <label for="topic">Anliegen</label>
                 <select id="topic" name="topic">
                   <option value="Angebot in Einrichtung">Angebot für Senioren-, Pflege- oder soziale Einrichtung</option>
-                  <option value="Kultur & Kooperation">Künstlerische Kooperation / Tanzperformance</option>
+                  <option value="Kultur &amp; Kooperation">Künstlerische Kooperation / Tanzperformance</option>
                   <option value="Mitgliedschaft">Mitgliedschaft / Fördermitgliedschaft</option>
                   <option value="Allgemeine Frage">Allgemeine Frage</option>
                 </select>
@@ -1921,7 +1927,7 @@
           <h4>Navigation</h4>
           <div><a href="#mission">Mission</a></div>
           <div><a href="#angebote">Angebote</a></div>
-          <div><a href="#referenzen">Referenzen & Presse</a></div>
+          <div><a href="#referenzen">Referenzen &amp; Presse</a></div>
           <div><a href="#einblicke">Einblicke</a></div>
           <div><a href="#mitmachen">Mitmachen</a></div>
           <div><a href="#kontakt">Kontakt</a></div>
