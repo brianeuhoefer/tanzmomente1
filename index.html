@@ -8,7 +8,7 @@
     name="description"
     content="TanzMomente e.V. aus Flensburg verbindet improvisierten Tanz, Tanztheater und künstlerische Mitmach-Angebote mit Altenhilfe und kultureller Teilhabe in Seniorenheimen, Pflegeeinrichtungen und sozialen Orten."
   />
-  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="logo.jpeg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="apple-touch-icon" href="logo.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1969,6 +1969,38 @@
   </dialog>
 
   <script>
+    (function createRoundedFavicon() {
+      const linkEl = document.getElementById("dynamicFavicon");
+      if (!linkEl) return;
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.src = "logo.jpeg";
+
+      img.onload = () => {
+        const size = 128;
+        const radius = 28; // Abgerundete Ecken (für Vollkreis radius = size / 2 verwenden)
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, radius);
+        ctx.closePath();
+        ctx.clip();
+
+        // Quadratisch zuschneiden und zentriert einpassen
+        const side = Math.min(img.width, img.height);
+        const sx = (img.width - side) / 2;
+        const sy = (img.height - side) / 2;
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+        linkEl.href = canvas.toDataURL("image/png");
+      };
+    })();
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const siteHeader = document.getElementById("siteHeader");
