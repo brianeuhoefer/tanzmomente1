@@ -748,7 +748,7 @@
       color: var(--ink-muted);
     }
 
-    /* Collage Galerie: große horizontale Fotos direkt hintereinander, darunter kleinere vertikale Fotos */
+    /* Collage Galerie: Querformat-Fotos oben im 3er-Raster, darunter Hochformat- & ergänzende Collage */
     .collage-group {
       margin-bottom: 2rem;
     }
@@ -768,8 +768,8 @@
 
     .landscape-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
       align-items: start;
     }
 
@@ -788,7 +788,7 @@
     .portrait-collage {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
+      gap: 1.2rem;
       align-items: start;
     }
 
@@ -1706,50 +1706,50 @@
 
         <h3 class="subblock-title reveal">Fotocollage</h3>
 
-        <!-- 1. Große horizontale (Querformat-)Fotos direkt hintereinander -->
+        <!-- 1. Querformat-Fotos im 3er-Raster (2 volle Reihen, keine herausragende Einzelkachel) -->
         <div class="collage-group reveal">
-          <div class="collage-group-label">Große Aufnahmen im Querformat</div>
+          <div class="collage-group-label">Bewegung in der Gruppe (Querformat)</div>
           <div class="landscape-row">
             <article class="card landscape-photo">
               <img src="gruppe1.jpeg" alt="Tanzgruppe im Hof bei gemeinsamer Bewegung" />
             </article>
 
             <article class="card landscape-photo">
-              <img src="gruppe4.jpeg" alt="Tanzgruppe im Bewegungsfluss" />
+              <img src="gruppe2.jpeg" alt="Tanzgruppe in gemeinsamer Choreografie" />
+            </article>
+
+            <article class="card landscape-photo">
+              <img src="gruppe3.jpeg" alt="Tanzgruppe im Bewegungsfluss mit Publikum" />
+            </article>
+
+            <article class="card landscape-photo">
+              <img src="gruppe4.jpeg" alt="Tanzgruppe im offenen Austausch" />
+            </article>
+
+            <article class="card landscape-photo">
+              <img src="gruppe5.jpeg" alt="Tanzmoment in der Runde" />
+            </article>
+
+            <article class="card landscape-photo">
+              <img src="gruppe7.jpeg" alt="Ausdrucksstarker Moment im Raum" />
             </article>
           </div>
         </div>
 
-        <!-- 2. Kleinere vertikale (Hochformat-)Fotos darunter als Collage -->
+        <!-- 2. Hochformat- und Porträt-Collage darunter ohne Lücken -->
         <div class="collage-group reveal">
-          <div class="collage-group-label">Weitere Momente im Hochformat</div>
+          <div class="collage-group-label">Porträts & Begegnungen</div>
           <div class="portrait-collage">
             <article class="card portrait-photo">
-              <img src="gruppe2.jpeg" alt="Tanzgruppe 2" />
+              <img src="perla1.jpeg" alt="Perla im persönlichen Kontakt mit Teilnehmenden" />
             </article>
 
             <article class="card portrait-photo">
-              <img src="gruppe3.jpeg" alt="Tanzgruppe 3" />
+              <img src="perla2.jpeg" alt="Perla in ausdrucksstarker Bewegung" />
             </article>
 
             <article class="card portrait-photo">
-              <img src="gruppe5.jpeg" alt="Tanzgruppe 5" />
-            </article>
-
-            <article class="card portrait-photo">
-              <img src="gruppe7.jpeg" alt="Tanzgruppe 7" />
-            </article>
-
-            <article class="card portrait-photo">
-              <img src="perla1.jpeg" alt="Perla" />
-            </article>
-
-            <article class="card portrait-photo">
-              <img src="perla2.jpeg" alt="Perla" />
-            </article>
-
-            <article class="card portrait-photo">
-              <img src="kollegin1.jpeg" alt="TanzMomente e.V." />
+              <img src="kollegin1.jpeg" alt="Ensemble- und Team-Moment bei TanzMomente e.V." />
             </article>
           </div>
         </div>
