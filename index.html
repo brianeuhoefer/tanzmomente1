@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur & Altenhilfe in Flensburg</title>
+  <title>TanzMomente e.V. — Improvisierter Tanz, Kultur &amp; Altenhilfe in Flensburg</title>
   <meta
     name="description"
     content="TanzMomente e.V. aus Flensburg verbindet improvisierten Tanz, Tanztheater und künstlerische Mitmach-Angebote mit Altenhilfe und kultureller Teilhabe in Seniorenheimen, Pflegeeinrichtungen und sozialen Orten."
@@ -546,18 +546,123 @@
       font-size: 1.05rem;
     }
 
+    /* Swipeable Feedback Carousel */
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .feedback-head .subblock-title {
+      margin-bottom: 0;
+    }
+
+    .feedback-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .swipe-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .swipe-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .swipe-track {
+      display: flex;
+      gap: 1.15rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.35rem;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .swipe-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .swipe-track.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .feedback-slide {
+      flex: 0 0 calc(50% - 0.58rem);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .feedback-quote {
       font-family: var(--font-display);
       font-size: 1.3rem;
       font-style: italic;
       line-height: 1.32;
       color: var(--ink);
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.85rem;
     }
 
     .feedback-author {
       font-size: 0.86rem;
       font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .swipe-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .swipe-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .swipe-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: #cbbeb0;
+      cursor: pointer;
+      transition: width var(--transition), background var(--transition);
+    }
+
+    .swipe-dot.active {
+      width: 24px;
+      background: var(--primary);
+    }
+
+    .swipe-hint {
+      font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
@@ -908,6 +1013,10 @@
         grid-template-columns: 1fr;
       }
 
+      .feedback-slide {
+        flex: 0 0 100%;
+      }
+
       .nav-actions {
         display: none;
       }
@@ -1042,7 +1151,7 @@
         <img src="logo.jpeg" alt="TanzMomente e.V. Logo" class="brand-logo" />
         <div class="brand-text">
           <strong>TanzMomente e.V.</strong>
-          <span>Flensburg · Kunst, Kultur & Altenhilfe</span>
+          <span>Flensburg · Kunst, Kultur &amp; Altenhilfe</span>
         </div>
       </a>
 
@@ -1064,7 +1173,7 @@
         <ul id="navMenu">
           <li><a href="#mission">Mission</a></li>
           <li><a href="#angebote">Angebote</a></li>
-          <li><a href="#referenzen">Referenzen & Presse</a></li>
+          <li><a href="#referenzen">Referenzen &amp; Presse</a></li>
           <li><a href="#einblicke">Einblicke</a></li>
           <li><a href="#mitmachen">Mitmachen</a></li>
           <li><a href="#faq">Fragen</a></li>
@@ -1102,11 +1211,11 @@
           <div class="hero-highlights">
             <div class="stat">
               <strong>§ 52 AO</strong>
-              <span>Kunst & Kultur sowie Altenhilfe</span>
+              <span>Kunst &amp; Kultur sowie Altenhilfe</span>
             </div>
             <div class="stat">
               <strong>Generationen</strong>
-              <span>Inklusiver & nahbarer Austausch</span>
+              <span>Inklusiver &amp; nahbarer Austausch</span>
             </div>
             <div class="stat">
               <strong>Flensburg</strong>
@@ -1134,7 +1243,7 @@
             <div class="pill-row">
               <span class="pill">Improvisierter Tanz</span>
               <span class="pill">Tanztheater</span>
-              <span class="pill">Senioren- & Pflegeheime</span>
+              <span class="pill">Senioren- &amp; Pflegeheime</span>
               <span class="pill">Kulturelle Teilhabe</span>
             </div>
           </div>
@@ -1157,7 +1266,7 @@
         <div class="cards-3">
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">01</div>
-            <h3>Improvisation & Tanztheater</h3>
+            <h3>Improvisation &amp; Tanztheater</h3>
             <p>
               Authentische, ausdrucksstarke Performances und szenische Momente, die Emotionen wecken, Erinnerungen
               ansprechen und kulturelle Vielfalt erlebbar machen.
@@ -1166,7 +1275,7 @@
 
           <article class="card reveal">
             <div class="card-icon" aria-hidden="true">02</div>
-            <h3>Wärme & Würde in der Altenhilfe</h3>
+            <h3>Wärme &amp; Würde in der Altenhilfe</h3>
             <p>
               Sanfte, ressourcenorientierte Bewegungs- und Sinnesangebote, die Freude, Selbstwirksamkeit und
               gemeinschaftliche Momente im Alltag von Pflege- und Senioreneinrichtungen stärken.
@@ -1190,7 +1299,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Unsere Formate</span>
-          <h2>Passende Angebote für Einrichtungen & Partner</h2>
+          <h2>Passende Angebote für Einrichtungen &amp; Partner</h2>
           <p class="lead">
             Wähle eine Kategorie aus, um zu sehen, wie unsere Formate in der Praxis gestaltet sind.
           </p>
@@ -1198,14 +1307,14 @@
 
         <div class="filters" role="tablist" aria-label="Angebote filtern">
           <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Alle Formate</button>
-          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren & Pflege</button>
-          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen & Soziales</button>
-          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst & Begegnung</button>
+          <button class="filter-btn" data-filter="altenhilfe" role="tab" aria-selected="false">Senioren &amp; Pflege</button>
+          <button class="filter-btn" data-filter="bildung" role="tab" aria-selected="false">Schulen &amp; Soziales</button>
+          <button class="filter-btn" data-filter="kultur" role="tab" aria-selected="false">Kunst &amp; Begegnung</button>
         </div>
 
         <div class="cards-3" id="offersGrid">
           <article class="card reveal" data-category="altenhilfe">
-            <span class="tag">Senioren & Pflege</span>
+            <span class="tag">Senioren &amp; Pflege</span>
             <h3>Bewegte Momente im Alltag</h3>
             <p>
               Sanfte, niedrigschwellige Tanz- und Musikimpulse für Seniorinnen und Senioren — auch im Sitzen oder
@@ -1214,7 +1323,7 @@
           </article>
 
           <article class="card reveal" data-category="kultur">
-            <span class="tag">Kunst & Begegnung</span>
+            <span class="tag">Kunst &amp; Begegnung</span>
             <h3>Improvisierte Tanzperformances</h3>
             <p>
               Kurzperformances und Tanztheater-Szenen, die direkt auf den Raum und das Publikum reagieren und
@@ -1223,7 +1332,7 @@
           </article>
 
           <article class="card reveal" data-category="bildung">
-            <span class="tag">Schulen & Soziales</span>
+            <span class="tag">Schulen &amp; Soziales</span>
             <h3>Generationen-Workshops</h3>
             <p>
               Gemeinsame kreative Sessions mit Schülerinnen, Schülern und sozialen Gruppen, in denen durch
@@ -1238,8 +1347,8 @@
     <section id="referenzen">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Erfahrungen & Echo</span>
-          <h2>Bisherige Auftritte, Rückmeldungen & Presse</h2>
+          <span class="eyebrow">Erfahrungen &amp; Echo</span>
+          <h2>Bisherige Auftritte, Rückmeldungen &amp; Presse</h2>
           <p class="lead">
             Einblicke in bisherige Begegnungen und Auftritte, Stimmen aus der Praxis sowie Berichte aus der Region.
           </p>
@@ -1247,9 +1356,9 @@
 
         <!-- Bisherige Einrichtungen & Auftrittsorte -->
         <div class="ref-block">
-          <h3 class="subblock-title reveal">Einrichtungen & Auftrittsorte</h3>
+          <h3 class="subblock-title reveal">Einrichtungen &amp; Auftrittsorte</h3>
           <div class="card reveal" style="max-width: 820px;">
-            <div class="venue-meta">Bisherige Gäste & Auftritte · Flensburg & Umgebung</div>
+            <div class="venue-meta">Bisherige Gäste &amp; Auftritte · Flensburg &amp; Umgebung</div>
             <ul class="venue-list">
               <li>AWO Servicehaus Fruerlund</li>
               <li>AWO Servicehaus Sandberg</li>
@@ -1263,11 +1372,18 @@
           </div>
         </div>
 
-        <!-- Feedbacks -->
+        <!-- Swipeable Feedbacks -->
         <div class="ref-block">
-          <h3 class="subblock-title reveal">Rückmeldungen</h3>
-          <div class="cards-2">
-            <article class="card reveal">
+          <div class="feedback-head reveal">
+            <h3 class="subblock-title">Rückmeldungen</h3>
+            <div class="feedback-controls">
+              <button type="button" class="swipe-btn" id="feedbackPrev" aria-label="Vorherige Rückmeldung">←</button>
+              <button type="button" class="swipe-btn" id="feedbackNext" aria-label="Nächste Rückmeldung">→</button>
+            </div>
+          </div>
+
+          <div class="swipe-track reveal" id="feedbackTrack" role="region" aria-label="Rückmeldungen zum Wischen" tabindex="0">
+            <article class="card feedback-slide">
               <blockquote class="feedback-quote">
                 „Die Zusammenarbeit und die Performance liefen super. Die Künstlerinnen und Künstler haben auch in
                 dieser beengten Umgebung eine tolle Erfahrung für die Schülerinnen und Schüler sowie für die
@@ -1278,7 +1394,7 @@
               <div class="feedback-author">Anna Schmidt · Lehrerin, Friholtschule Flensburg</div>
             </article>
 
-            <article class="card reveal">
+            <article class="card feedback-slide">
               <blockquote class="feedback-quote">
                 „Nach unserem ersten Auftritt im Dansk Alderdomshjem und der anschließenden Berichterstattung haben uns
                 zahlreiche Anfragen erreicht; fast mehr, als die beteiligten Künstlerinnen und Künstler, die
@@ -1288,7 +1404,7 @@
               <div class="feedback-author">Marc Rohde · Ehrenamtliche organisatorische Unterstützung</div>
             </article>
 
-            <article class="card reveal">
+            <article class="card feedback-slide">
               <blockquote class="feedback-quote">
                 „Euer Auftritt hat so viele Tage nachgeklungen, erzählten die Kolleginnen aus dem Team. Die Bewohner
                 und wir sind noch immer begeistert. Ihr seid so tolle, liebe Menschen, danke für alles!“
@@ -1296,18 +1412,23 @@
               <div class="feedback-author">Team vom BSD / Insanto · Rückmeldung an Perla</div>
             </article>
 
-            <article class="card reveal">
+            <article class="card feedback-slide">
               <blockquote class="feedback-quote">
                 „Danke noch einmal für euren Auftritt. Unsere Senior*innen waren erneut sehr begeistert.“
               </blockquote>
               <div class="feedback-author">Marilena Seige · AWO Servicehaus Sandberg</div>
             </article>
           </div>
+
+          <div class="swipe-footer reveal">
+            <div class="swipe-dots" id="feedbackDots" aria-label="Rückmeldung auswählen"></div>
+            <span class="swipe-hint">Wischen, ziehen oder Pfeile nutzen</span>
+          </div>
         </div>
 
         <!-- Zeitungsausschnitte aus Artikeln -->
         <div class="ref-block">
-          <h3 class="subblock-title reveal">Zeitungsausschnitte & Artikel</h3>
+          <h3 class="subblock-title reveal">Zeitungsausschnitte &amp; Artikel</h3>
           <div class="cards-2">
             <article class="card reveal">
               <div class="press-photo">
@@ -1353,7 +1474,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Impressionen</span>
-          <h2>Momente aus Gruppen & Begegnungen</h2>
+          <h2>Momente aus Gruppen &amp; Begegnungen</h2>
           <p class="lead">
             Eindrücke aus gemeinsamen Bewegungsrunden und aus TanzMomente e.V. in Flensburg.
           </p>
@@ -1408,7 +1529,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Gemeinsam gestalten</span>
-          <h2>Mitmachen, Kooperieren & Fördern</h2>
+          <h2>Mitmachen, Kooperieren &amp; Fördern</h2>
           <p class="lead">
             TanzMomente e.V. verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne der
             Abgabenordnung (Kunst und Kultur sowie Altenhilfe).
@@ -1439,7 +1560,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Häufige Fragen</span>
-          <h2>Kurz & klar beantwortet</h2>
+          <h2>Kurz &amp; klar beantwortet</h2>
         </div>
 
         <div class="faq-list reveal">
@@ -1499,7 +1620,7 @@
                 <label for="topic">Anliegen</label>
                 <select id="topic" name="topic">
                   <option value="Angebot in Einrichtung">Angebot für Senioren-, Pflege- oder soziale Einrichtung</option>
-                  <option value="Kultur & Kooperation">Künstlerische Kooperation / Tanzperformance</option>
+                  <option value="Kultur &amp; Kooperation">Künstlerische Kooperation / Tanzperformance</option>
                   <option value="Mitgliedschaft">Mitgliedschaft / Fördermitgliedschaft</option>
                   <option value="Allgemeine Frage">Allgemeine Frage</option>
                 </select>
@@ -1553,7 +1674,7 @@
           <h4>Navigation</h4>
           <div><a href="#mission">Mission</a></div>
           <div><a href="#angebote">Angebote</a></div>
-          <div><a href="#referenzen">Referenzen & Presse</a></div>
+          <div><a href="#referenzen">Referenzen &amp; Presse</a></div>
           <div><a href="#einblicke">Einblicke</a></div>
           <div><a href="#mitmachen">Mitmachen</a></div>
           <div><a href="#kontakt">Kontakt</a></div>
@@ -1644,6 +1765,94 @@
         });
       });
     });
+
+    /* Feedback Swipe Slider */
+    const feedbackTrack = document.getElementById("feedbackTrack");
+    const feedbackSlides = Array.from(feedbackTrack.querySelectorAll(".feedback-slide"));
+    const feedbackPrev = document.getElementById("feedbackPrev");
+    const feedbackNext = document.getElementById("feedbackNext");
+    const feedbackDotsContainer = document.getElementById("feedbackDots");
+    let activeFeedbackIndex = 0;
+
+    feedbackSlides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "swipe-dot" + (index === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Rückmeldung ${index + 1} anzeigen`);
+      dot.addEventListener("click", () => goToFeedbackSlide(index));
+      feedbackDotsContainer.appendChild(dot);
+    });
+
+    const feedbackDots = Array.from(feedbackDotsContainer.querySelectorAll(".swipe-dot"));
+
+    function updateFeedbackDots(index) {
+      activeFeedbackIndex = index;
+      feedbackDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+
+    function goToFeedbackSlide(index) {
+      const clamped = Math.max(0, Math.min(feedbackSlides.length - 1, index));
+      const targetSlide = feedbackSlides[clamped];
+      feedbackTrack.scrollTo({
+        left: targetSlide.offsetLeft - feedbackTrack.offsetLeft,
+        behavior: "smooth"
+      });
+      updateFeedbackDots(clamped);
+    }
+
+    feedbackPrev.addEventListener("click", () => {
+      goToFeedbackSlide(activeFeedbackIndex - 1);
+    });
+
+    feedbackNext.addEventListener("click", () => {
+      goToFeedbackSlide(activeFeedbackIndex + 1);
+    });
+
+    feedbackTrack.addEventListener("scroll", () => {
+      const currentScroll = feedbackTrack.scrollLeft;
+      let closestIndex = 0;
+      let smallestDiff = Infinity;
+
+      feedbackSlides.forEach((slide, index) => {
+        const diff = Math.abs(slide.offsetLeft - feedbackTrack.offsetLeft - currentScroll);
+        if (diff < smallestDiff) {
+          smallestDiff = diff;
+          closestIndex = index;
+        }
+      });
+
+      updateFeedbackDots(closestIndex);
+    }, { passive: true });
+
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    feedbackTrack.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      isPointerDown = true;
+      feedbackTrack.classList.add("dragging");
+      startX = e.pageX - feedbackTrack.offsetLeft;
+      startScrollLeft = feedbackTrack.scrollLeft;
+    });
+
+    feedbackTrack.addEventListener("pointermove", (e) => {
+      if (!isPointerDown || e.pointerType !== "mouse") return;
+      e.preventDefault();
+      const x = e.pageX - feedbackTrack.offsetLeft;
+      const walk = (x - startX) * 1.15;
+      feedbackTrack.scrollLeft = startScrollLeft - walk;
+    });
+
+    function stopDragging() {
+      isPointerDown = false;
+      feedbackTrack.classList.remove("dragging");
+    }
+
+    feedbackTrack.addEventListener("pointerup", stopDragging);
+    feedbackTrack.addEventListener("pointerleave", stopDragging);
 
     const observer = new IntersectionObserver(
       (entries) => {
