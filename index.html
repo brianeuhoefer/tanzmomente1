@@ -36,6 +36,7 @@
       --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --container: 1140px;
       --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --logo-fade: 1;
     }
 
     *,
@@ -205,21 +206,6 @@
       pointer-events: none;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      header,
-      .brand-logo {
-        transition: opacity 0.3s ease;
-      }
-
-      header.fade-out {
-        transform: none;
-      }
-
-      header.fade-out .brand-logo {
-        transform: none;
-      }
-    }
-
     .nav-wrap {
       display: flex;
       align-items: center;
@@ -240,9 +226,8 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      object-fit: contain;
-      background: #fff;
-      padding: 2px;
+      object-fit: cover;
+      background: #f6efe4;
       border: 1px solid var(--border);
       flex-shrink: 0;
       opacity: 1;
@@ -338,9 +323,95 @@
       display: none;
     }
 
+    /* Top Logo Showcase with Scroll & Entrance Fade */
+    .logo-stage {
+      padding: clamp(1.2rem, 3vw, 2.2rem) 0 0;
+      background: var(--bg);
+    }
+
+    .logo-stage-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: clamp(1.25rem, 3vw, 2.1rem) 1.5rem;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f6efe4 75%, #efe5d6 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      opacity: var(--logo-fade);
+      transform: translateY(calc((1 - var(--logo-fade)) * -18px)) scale(calc(0.96 + (var(--logo-fade) * 0.04)));
+      will-change: opacity, transform;
+    }
+
+    .logo-stage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 246, 240, 0) 55%,
+        rgba(250, 246, 240, 0.72) 100%
+      );
+      pointer-events: none;
+    }
+
+    .logo-hero-img {
+      position: relative;
+      z-index: 1;
+      width: min(250px, 62vw);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 14px 32px rgba(27, 60, 51, 0.12);
+      border: 1px solid rgba(39, 83, 71, 0.14);
+      animation: logoArrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .logo-caption {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      color: var(--primary-dark);
+      text-align: center;
+      animation: logoArrive 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes logoArrive {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header,
+      .brand-logo,
+      .logo-stage-card,
+      .logo-hero-img,
+      .logo-caption {
+        transition: opacity 0.35s ease !important;
+        animation: none !important;
+        transform: none !important;
+      }
+
+      .logo-stage-card {
+        opacity: var(--logo-fade);
+      }
+    }
+
     /* Hero */
     .hero {
-      padding: clamp(2.2rem, 6vw, 5.2rem) 0 clamp(2.2rem, 5vw, 4.2rem);
+      padding: clamp(1.6rem, 4.5vw, 3.8rem) 0 clamp(2.2rem, 5vw, 4.2rem);
       position: relative;
       overflow: hidden;
     }
@@ -1263,6 +1334,20 @@
   </header>
 
   <main id="top">
+    <!-- TOP LOGO INTRO -->
+    <div class="logo-stage" id="logoStage">
+      <div class="container">
+        <div class="logo-stage-card" id="logoStageCard">
+          <img
+            src="logo.jpeg"
+            alt="TanzMomente Flensburg — Linienzeichnung einer Tänzerin mit Schriftzug"
+            class="logo-hero-img"
+          />
+          <p class="logo-caption">TanzMomente Flensburg — Kunst, Kultur & Begegnung im Fluss</p>
+        </div>
+      </div>
+    </div>
+
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
@@ -1792,6 +1877,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const siteHeader = document.getElementById("siteHeader");
+    const logoStageCard = document.getElementById("logoStageCard");
     const burgerBtn = document.getElementById("burgerBtn");
     const navMenu = document.getElementById("navMenu");
 
@@ -1817,37 +1903,56 @@
       burgerBtn.setAttribute("aria-label", "Menü öffnen");
     }
 
-    function updateHeaderFade() {
+    let scrollRafId = null;
+
+    function updateHeaderAndLogoFade() {
+      scrollRafId = null;
+      const y = window.scrollY;
       const menuIsOpen = navMenu.classList.contains("open");
-      if (window.scrollY > 48 && !menuIsOpen) {
+
+      if (y > 48 && !menuIsOpen) {
         siteHeader.classList.add("fade-out");
       } else {
         siteHeader.classList.remove("fade-out");
       }
+
+      const stageHeight = logoStageCard ? logoStageCard.offsetHeight : 320;
+      const fadeDistance = Math.max(180, stageHeight * 0.85);
+      const progress = Math.min(1, Math.max(0, y / fadeDistance));
+      const logoOpacity = 1 - progress;
+
+      document.documentElement.style.setProperty("--logo-fade", logoOpacity.toFixed(3));
     }
 
-    window.addEventListener("scroll", updateHeaderFade, { passive: true });
-    updateHeaderFade();
+    function scheduleScrollUpdate() {
+      if (!scrollRafId) {
+        scrollRafId = window.requestAnimationFrame(updateHeaderAndLogoFade);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+    updateHeaderAndLogoFade();
 
     burgerBtn.addEventListener("click", () => {
       const isOpen = navMenu.classList.toggle("open");
       burgerBtn.setAttribute("aria-expanded", String(isOpen));
       burgerBtn.innerHTML = isOpen ? closeIconSvg : burgerIconSvg;
       burgerBtn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
-      updateHeaderFade();
+      updateHeaderAndLogoFade();
     });
 
     navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         closeMobileMenu();
-        updateHeaderFade();
+        updateHeaderAndLogoFade();
       });
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && navMenu.classList.contains("open")) {
         closeMobileMenu();
-        updateHeaderFade();
+        updateHeaderAndLogoFade();
       }
     });
 
