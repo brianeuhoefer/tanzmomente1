@@ -1112,7 +1112,9 @@
 
     /* Modal */
     dialog {
-      width: min(720px, calc(100% - 1.5rem));
+      width: min(760px, calc(100% - 1.5rem));
+      max-height: 85dvh;
+      overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1.5rem;
@@ -1132,6 +1134,11 @@
       align-items: center;
       gap: 1rem;
       margin-bottom: 1rem;
+      position: sticky;
+      top: -1.5rem;
+      background: var(--surface);
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .close-btn {
@@ -1142,6 +1149,27 @@
       border-radius: 50%;
       font-size: 1.2rem;
       cursor: pointer;
+    }
+
+    .legal-content h4 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 1.25rem 0 0.4rem;
+    }
+
+    .legal-content h4:first-child {
+      margin-top: 0;
+    }
+
+    .legal-content ul {
+      margin: 0.35rem 0 0.9rem;
+      padding-left: 1.2rem;
+    }
+
+    .legal-content li {
+      margin-bottom: 0.3rem;
     }
 
     /* Reveal animation */
@@ -1900,8 +1928,9 @@
                 <label class="checkbox-row">
                   <input type="checkbox" id="privacyAccept" required />
                   <span>
-                    Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. Details regelt der
-                    Datenschutzhinweis (über den Link im Footer einsehbar). *
+                    Ich habe die Hinweise zur Verarbeitung meiner Angaben in der
+                    <a href="#" id="inlineOpenPrivacy" style="color: var(--primary); text-decoration: underline; font-weight: 600;">Datenschutzerklärung</a>
+                    zur Kenntnis genommen. *
                   </span>
                 </label>
               </div>
@@ -1965,7 +1994,7 @@
       <h3 id="modalTitle">Impressum</h3>
       <button type="button" class="close-btn" id="closeModal" aria-label="Fenster schließen">✕</button>
     </div>
-    <div id="modalBody" style="font-size: 0.94rem; color: var(--ink-muted); line-height: 1.65;"></div>
+    <div id="modalBody" class="legal-content" style="font-size: 0.94rem; color: var(--ink-muted); line-height: 1.65;"></div>
   </dialog>
 
   <script>
@@ -1979,7 +2008,7 @@
 
       img.onload = () => {
         const size = 128;
-        const radius = 28; // Abgerundete Ecken (für Vollkreis radius = size / 2 verwenden)
+        const radius = 28;
         const canvas = document.createElement("canvas");
         canvas.width = size;
         canvas.height = size;
@@ -1991,7 +2020,6 @@
         ctx.closePath();
         ctx.clip();
 
-        // Quadratisch zuschneiden und zentriert einpassen
         const side = Math.min(img.width, img.height);
         const sx = (img.width - side) / 2;
         const sy = (img.height - side) / 2;
@@ -2239,7 +2267,7 @@
 
       if (!name || !email || !message || !privacyAccepted) {
         formStatus.className = "form-status error";
-        formStatus.textContent = "Bitte fülle alle Pflichtfelder (*) aus und bestätige den Datenschutzhinweis.";
+        formStatus.textContent = "Bitte fülle alle Pflichtfelder (*) aus und bestätige die Kenntnisnahme der Datenschutzerklärung.";
         return;
       }
 
@@ -2281,9 +2309,98 @@
     `;
 
     const privacyHtml = `
-      <p>Beim Aufruf dieser Website werden technisch notwendige Verbindungsdaten verarbeitet, um die Seite auszuliefern und die Sicherheit zu gewährleisten.</p>
-      <p>Wenn du per E-Mail an <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a> oder über das Kontaktformular mit uns in Kontakt trittst, verwenden wir deine Angaben ausschließlich zur Bearbeitung deines Anliegens.</p>
+      <h4>1. Verantwortliche Stelle</h4>
+      <p>
+        Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br />
+        <strong>TanzMomente e.V.</strong><br />
+        Christinenstraße 3, 24937 Flensburg<br />
+        Vertreten durch: Perla Gallo (1. Vorsitzende)<br />
+        E-Mail: <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a>
+      </p>
+
+      <h4>2. Bereitstellung der Website und Server-Logfiles</h4>
+      <p>
+        Bei jedem Aufruf dieser Website erfasst der Hosting-Anbieter ([Hosting-Anbieter eintragen]) automatisch technische
+        Verbindungsdaten in sogenannten Server-Logfiles. Dazu gehören insbesondere:
+      </p>
+      <ul>
+        <li>IP-Adresse des anfragenden Endgeräts</li>
+        <li>Datum und Uhrzeit des Zugriffs</li>
+        <li>aufgerufene Datei bzw. Seite und übertragene Datenmenge</li>
+        <li>Browsertyp, Browserversion und verwendetes Betriebssystem</li>
+        <li>Referrer-URL (zuvor besuchte Seite)</li>
+      </ul>
+      <p>
+        Die Verarbeitung erfolgt zur technischen Auslieferung der Website sowie zur Gewährleistung von Stabilität und
+        Sicherheit (Art. 6 Abs. 1 lit. f DSGVO). Eine Zusammenführung dieser Daten mit anderen Datenquellen findet nicht
+        statt. Mit dem Hosting-Anbieter besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
+      </p>
+
+      <h4>3. Cookies und lokale Speicherzugriffe</h4>
+      <p>
+        Diese Website verwendet keine Analyse-, Tracking- oder Marketing-Cookies. Es werden keine Nutzerprofile erstellt
+        und keine Werbenetzwerke eingebunden. Sofern technisch unbedingt erforderliche Zugriffe oder Session-Daten durch
+        den Webserver genutzt werden, erfolgt dies ausschließlich auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG sowie
+        Art. 6 Abs. 1 lit. f DSGVO, um die Website sicher und funktionsfähig bereitzustellen.
+      </p>
+
+      <h4>4. Kontaktaufnahme per Formular oder E-Mail</h4>
+      <p>
+        Wenn du uns über das Kontaktformular oder per E-Mail an
+        <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a>
+        kontaktierst, werden deine Angaben (Name bzw. Einrichtung, E-Mail-Adresse, gewähltes Anliegen sowie deine
+        Nachricht) zum Zweck der Bearbeitung deiner Anfrage und für eventuelle Rückfragen verarbeitet. Beim Absenden des
+        Kontaktformulars werden die eingegebenen Daten lokal in deinem Browser für dein eigenes E-Mail-Programm
+        vorbereitet und nicht vorab auf einem Formularserver gespeichert.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche bzw. kooperationsbezogene Anfrage) oder unser
+        berechtigtes Interesse an der Beantwortung allgemeiner Vereinsanfragen (Art. 6 Abs. 1 lit. f DSGVO). Deine Daten
+        werden gelöscht, sobald deine Anfrage abschließend geklärt ist und keine gesetzlichen Aufbewahrungspflichten
+        entgegenstehen.
+      </p>
+
+      <h4>5. Schriften (Google Fonts)</h4>
+      <p>
+        Zur einheitlichen Darstellung von Schriftarten bindet diese Seite Webfonts von Google (Google Ireland Limited,
+        Gordon House, Barrow Street, Dublin 4, Irland) ein. Beim Aufruf der Seite stellt dein Browser eine Verbindung zu
+        Servern von Google her, wodurch deine IP-Adresse an Google übermittelt werden kann. Rechtsgrundlage ist unser
+        berechtigtes Interesse an einer ansprechenden und konsistenten Darstellung unseres Online-Auftritts
+        (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen findest du in den Datenschutzhinweisen von Google unter
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">policies.google.com/privacy</a>.
+      </p>
+
+      <h4>6. Externe Links (z. B. Instagram)</h4>
+      <p>
+        Unsere Website enthält Verlinkungen zu unserem Auftritt auf Instagram (Meta Platforms Ireland Limited). Erst wenn
+        du aktiv auf einen solchen Link klickst, wirst du auf die externe Plattform weitergeleitet; dabei gelten die
+        Datenschutzbestimmungen des jeweiligen Anbieters.
+      </p>
+
+      <h4>7. Deine Rechte als betroffene Person</h4>
+      <p>Dir stehen im Rahmen der gesetzlichen Vorgaben folgende Rechte zu:</p>
+      <ul>
+        <li>Recht auf Auskunft über deine verarbeiteten personenbezogenen Daten (Art. 15 DSGVO)</li>
+        <li>Recht auf Berichtigung unrichtiger oder Vervollständigung unvollständiger Daten (Art. 16 DSGVO)</li>
+        <li>Recht auf Löschung (Art. 17 DSGVO) sowie Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Recht auf Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO)</li>
+        <li>Recht auf Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+      </ul>
+      <p>
+        Zudem hast du das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren (Art. 77 DSGVO). Zuständig in
+        Schleswig-Holstein ist das Unabhängige Landeszentrum für Datenschutz Schleswig-Holstein (ULD), Holstenstraße 98,
+        24103 Kiel (<a href="https://www.datenschutzzentrum.de" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">www.datenschutzzentrum.de</a>).
+      </p>
+      <p style="font-size: 0.84rem; margin-top: 1rem;">Stand: Dezember 2026</p>
     `;
+
+    function openPrivacyModal(e) {
+      e.preventDefault();
+      modalTitle.textContent = "Datenschutzerklärung";
+      modalBody.innerHTML = privacyHtml;
+      modal.showModal();
+    }
 
     document.getElementById("openImprint").addEventListener("click", (e) => {
       e.preventDefault();
@@ -2292,12 +2409,8 @@
       modal.showModal();
     });
 
-    document.getElementById("openPrivacy").addEventListener("click", (e) => {
-      e.preventDefault();
-      modalTitle.textContent = "Datenschutzerklärung";
-      modalBody.innerHTML = privacyHtml;
-      modal.showModal();
-    });
+    document.getElementById("openPrivacy").addEventListener("click", openPrivacyModal);
+    document.getElementById("inlineOpenPrivacy").addEventListener("click", openPrivacyModal);
 
     document.getElementById("closeModal").addEventListener("click", () => modal.close());
     modal.addEventListener("click", (e) => {
