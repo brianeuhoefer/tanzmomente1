@@ -1412,10 +1412,10 @@
           </svg>
         </button>
         <ul id="navMenu">
+          <li><a href="#einblicke">Einblicke</a></li>
           <li><a href="#mission">Mission</a></li>
           <li><a href="#angebote">Angebote</a></li>
           <li><a href="#referenzen">Referenzen & Presse</a></li>
-          <li><a href="#einblicke">Einblicke</a></li>
           <li><a href="#mitmachen">Mitmachen</a></li>
           <li><a href="#faq">Fragen</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
@@ -1505,6 +1505,91 @@
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- EINBLICKE (direkt unter Hero platziert für schnelle visuelle Eindrücke) -->
+    <section id="einblicke">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Impressionen</span>
+          <h2>Momente aus Gruppen & Begegnungen</h2>
+          <p class="lead">
+            Eindrücke aus gemeinsamen Bewegungsrunden und aus TanzMomente e.V. in Flensburg.
+          </p>
+        </div>
+
+        <!-- 1. NUR HOCHFORMAT-FOTOS NEBENEINANDER SWIPEN -->
+        <div class="gallery-swipe-block">
+          <div class="carousel-head reveal">
+            <div class="carousel-controls">
+              <button type="button" class="swipe-btn" id="portraitPrev" aria-label="Vorheriges Foto">←</button>
+              <button type="button" class="swipe-btn" id="portraitNext" aria-label="Nächstes Foto">→</button>
+            </div>
+          </div>
+
+          <div class="swipe-track reveal" id="portraitTrack" role="region" aria-label="Fotos zum Wischen" tabindex="0">
+            <article class="card portrait-slide">
+              <img src="perla1.jpeg" alt="Perla im persönlichen Kontakt mit Teilnehmenden" />
+            </article>
+
+            <article class="card portrait-slide">
+              <img src="perla2.jpeg" alt="Perla in ausdrucksstarker Bewegung" />
+            </article>
+
+            <article class="card portrait-slide">
+              <img src="gruppe1.jpeg" alt="Tanzgruppe in gemeinsamer Bewegung" />
+            </article>
+
+            <article class="card portrait-slide">
+              <img src="gruppe4.jpeg" alt="Ensemble mit Tüchern in der Sporthalle" />
+            </article>
+          </div>
+
+          <div class="swipe-footer reveal">
+            <div class="swipe-dots" id="portraitDots" aria-label="Foto auswählen"></div>
+            <span class="swipe-hint">Wischen, ziehen oder Pfeile nutzen</span>
+          </div>
+        </div>
+
+        <!-- 2. NUR QUERFORMAT-FOTOS DARUNTER SEPARAT SWIPEN -->
+        <div class="gallery-swipe-block">
+          <div class="carousel-head reveal">
+            <div class="carousel-controls">
+              <button type="button" class="swipe-btn" id="landscapePrev" aria-label="Vorheriges Foto">←</button>
+              <button type="button" class="swipe-btn" id="landscapeNext" aria-label="Nächstes Foto">→</button>
+            </div>
+          </div>
+
+          <div class="swipe-track reveal" id="landscapeTrack" role="region" aria-label="Fotos zum Wischen" tabindex="0">
+            <article class="card landscape-slide">
+              <img src="gruppe2.jpeg" alt="Tanzgruppe in gemeinsamer Choreografie" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="gruppe3.jpeg" alt="Tanzgruppe im Bewegungsfluss mit Publikum" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="gruppe5.jpeg" alt="Tanzmoment in der Runde" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="gruppe7.jpeg" alt="Ausdrucksstarker Moment im Raum" />
+            </article>
+
+            <article class="card landscape-slide">
+              <img src="kollegin1.jpeg" alt="Ensemble- und Team-Moment bei TanzMomente e.V." />
+            </article>
+          </div>
+
+          <div class="swipe-footer reveal">
+            <div class="swipe-dots" id="landscapeDots" aria-label="Foto auswählen"></div>
+            <span class="swipe-hint">Wischen, ziehen oder Pfeile nutzen</span>
+          </div>
+        </div>
+
+        <p class="photo-credit reveal">Fotos: In-Hoo Choi</p>
       </div>
     </section>
 
@@ -1686,126 +1771,24 @@
         <!-- Zeitungsausschnitte aus Artikeln -->
         <div class="ref-block">
           <h3 class="subblock-title reveal">Zeitungsausschnitte & Artikel</h3>
-          <div class="cards-2">
-            <article class="card reveal">
-              <div class="press-photo">
-                <img src="zeitung1.png" alt="Zeitungsartikel TanzMomente an der Friholtschule Flensburg" />
-              </div>
-              <div class="venue-meta">Gesellschaft · Wirklich Verlag gGmbH</div>
-              <h3>TanzMomente an der Friholtschule Flensburg</h3>
-              <div class="press-clipping">
-                <p>
-                  Gemeinsam mit der Gründerin Perla Gallo besuchten Laura Elizalde Garcia, Alice Campelo, Gijs Stenger
-                  und Emanuele Senese die Friholtschule Flensburg im Rahmen ihrer ersten Sportwoche. In einer kleinen
-                  Runde mit fünf Schülerinnen und Schülern entstand eine intensive, persönliche Atmosphäre mit bunten
-                  Tüchern, Klang, Rhythmus und Körperpercussion. Zum Abschluss nahm das Ensemble die Bewegungen eines
-                  motorisch eingeschränkten Mädchens behutsam auf und entwickelte daraus einen gemeinsamen Tanz.
-                </p>
-                <span class="press-credit">Foto: (c) In-Hoo Choi</span>
-              </div>
-            </article>
-
-            <article class="card reveal">
-              <div class="press-photo">
-                <img src="zeitung.png" alt="Zeitungsartikel Tanzbare Momente gesucht" />
-              </div>
-              <div class="venue-meta">Zeitungsausschnitt · Flensburg</div>
-              <h3>Tanzbare Momente gesucht — Profi-Ensemble möchte Flensburger Einrichtungen besuchen</h3>
-              <div class="press-clipping">
-                <p>
-                  Kurzbericht zum Auftakt von „TanzMomente“ im Flensburger Dansk Alderdomshjem mit Vivaldis
-                  „Vier Jahreszeiten“ — nahbar zwischen den Bewohnerinnen und Bewohnern statt auf Distanz, mit
-                  starker Resonanz und Plänen für weitere Besuche in Einrichtungen der Region.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EINBLICKE -->
-    <section id="einblicke">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Impressionen</span>
-          <h2>Momente aus Gruppen & Begegnungen</h2>
-          <p class="lead">
-            Eindrücke aus gemeinsamen Bewegungsrunden und aus TanzMomente e.V. in Flensburg.
-          </p>
-        </div>
-
-        <!-- 1. NUR HOCHFORMAT-FOTOS NEBENEINANDER SWIPEN -->
-        <div class="gallery-swipe-block">
-          <div class="carousel-head reveal">
-            <div class="carousel-controls">
-              <button type="button" class="swipe-btn" id="portraitPrev" aria-label="Vorheriges Foto">←</button>
-              <button type="button" class="swipe-btn" id="portraitNext" aria-label="Nächstes Foto">→</button>
+          <article class="card reveal" style="max-width: 820px;">
+            <div class="press-photo">
+              <img src="zeitung1.png" alt="Zeitungsartikel TanzMomente an der Friholtschule Flensburg" />
             </div>
-          </div>
-
-          <div class="swipe-track reveal" id="portraitTrack" role="region" aria-label="Fotos zum Wischen" tabindex="0">
-            <article class="card portrait-slide">
-              <img src="perla1.jpeg" alt="Perla im persönlichen Kontakt mit Teilnehmenden" />
-            </article>
-
-            <article class="card portrait-slide">
-              <img src="perla2.jpeg" alt="Perla in ausdrucksstarker Bewegung" />
-            </article>
-
-            <article class="card portrait-slide">
-              <img src="gruppe1.jpeg" alt="Tanzgruppe in gemeinsamer Bewegung" />
-            </article>
-
-            <article class="card portrait-slide">
-              <img src="gruppe4.jpeg" alt="Ensemble mit Tüchern in der Sporthalle" />
-            </article>
-          </div>
-
-          <div class="swipe-footer reveal">
-            <div class="swipe-dots" id="portraitDots" aria-label="Foto auswählen"></div>
-            <span class="swipe-hint">Wischen, ziehen oder Pfeile nutzen</span>
-          </div>
-        </div>
-
-        <!-- 2. NUR QUERFORMAT-FOTOS DARUNTER SEPARAT SWIPEN -->
-        <div class="gallery-swipe-block">
-          <div class="carousel-head reveal">
-            <div class="carousel-controls">
-              <button type="button" class="swipe-btn" id="landscapePrev" aria-label="Vorheriges Foto">←</button>
-              <button type="button" class="swipe-btn" id="landscapeNext" aria-label="Nächstes Foto">→</button>
+            <div class="venue-meta">Gesellschaft · Wirklich Verlag gGmbH</div>
+            <h3>TanzMomente an der Friholtschule Flensburg</h3>
+            <div class="press-clipping">
+              <p>
+                Gemeinsam mit der Gründerin Perla Gallo besuchten Laura Elizalde Garcia, Alice Campelo, Gijs Stenger
+                und Emanuele Senese die Friholtschule Flensburg im Rahmen ihrer ersten Sportwoche. In einer kleinen
+                Runde mit fünf Schülerinnen und Schülern entstand eine intensive, persönliche Atmosphäre mit bunten
+                Tüchern, Klang, Rhythmus und Körperpercussion. Zum Abschluss nahm das Ensemble die Bewegungen eines
+                motorisch eingeschränkten Mädchens behutsam auf und entwickelte daraus einen gemeinsamen Tanz.
+              </p>
+              <span class="press-credit">Foto: (c) In-Hoo Choi</span>
             </div>
-          </div>
-
-          <div class="swipe-track reveal" id="landscapeTrack" role="region" aria-label="Fotos zum Wischen" tabindex="0">
-            <article class="card landscape-slide">
-              <img src="gruppe2.jpeg" alt="Tanzgruppe in gemeinsamer Choreografie" />
-            </article>
-
-            <article class="card landscape-slide">
-              <img src="gruppe3.jpeg" alt="Tanzgruppe im Bewegungsfluss mit Publikum" />
-            </article>
-
-            <article class="card landscape-slide">
-              <img src="gruppe5.jpeg" alt="Tanzmoment in der Runde" />
-            </article>
-
-            <article class="card landscape-slide">
-              <img src="gruppe7.jpeg" alt="Ausdrucksstarker Moment im Raum" />
-            </article>
-
-            <article class="card landscape-slide">
-              <img src="kollegin1.jpeg" alt="Ensemble- und Team-Moment bei TanzMomente e.V." />
-            </article>
-          </div>
-
-          <div class="swipe-footer reveal">
-            <div class="swipe-dots" id="landscapeDots" aria-label="Foto auswählen"></div>
-            <span class="swipe-hint">Wischen, ziehen oder Pfeile nutzen</span>
-          </div>
+          </article>
         </div>
-
-        <p class="photo-credit reveal">Fotos: In-Hoo Choi</p>
       </div>
     </section>
 
@@ -1963,10 +1946,10 @@
 
         <div>
           <h4>Navigation</h4>
+          <div><a href="#einblicke">Einblicke</a></div>
           <div><a href="#mission">Mission</a></div>
           <div><a href="#angebote">Angebote</a></div>
           <div><a href="#referenzen">Referenzen & Presse</a></div>
-          <div><a href="#einblicke">Einblicke</a></div>
           <div><a href="#mitmachen">Mitmachen</a></div>
           <div><a href="#kontakt">Kontakt</a></div>
         </div>
@@ -2295,8 +2278,10 @@
       Christinenstraße 3<br />
       24937 Flensburg</p>
 
-      <p><strong>Vertreten durch:</strong><br />
-      Perla Gallo (1. Vorsitzende)</p>
+      <p><strong>Vertretungsberechtigter Vorstand nach § 26 BGB:</strong><br />
+      Perla Gallo (1. Vorsitzende)<br />
+      [Name eintragen] (Stellvertretender Vorsitzender)<br />
+      [Name eintragen] (Schatzmeister)</p>
 
       <p><strong>Kontakt:</strong><br />
       E-Mail: <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a></p>
@@ -2314,7 +2299,7 @@
         Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br />
         <strong>TanzMomente e.V.</strong><br />
         Christinenstraße 3, 24937 Flensburg<br />
-        Vertreten durch: Perla Gallo (1. Vorsitzende)<br />
+        Vertreten durch den Vorstand nach § 26 BGB: Perla Gallo (1. Vorsitzende), [Name eintragen] (Stellvertretender Vorsitzender), [Name eintragen] (Schatzmeister)<br />
         E-Mail: <a href="mailto:info@tanzmomente-ev.de" style="text-decoration:underline;">info@tanzmomente-ev.de</a>
       </p>
 
